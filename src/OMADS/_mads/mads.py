@@ -327,7 +327,7 @@ def main(*args) -> Dict[str, Any]:  # noqa: C901
         search=search_sampler, options=options, param=param, state=state,
         stats=stats, active_barrier=active_barrier, iteration=iteration,
         log=log, post=post, bb_handle=bb_handle, hashtable=hashtable, out=out,
-        model_search=True)
+        model_search=True, ms=ms)
     model_succeeded = state.last_success != SUCCESS_TYPES.US
     if model_succeeded:
       update(sampler=search_sampler, state=state,
@@ -552,6 +552,8 @@ def main(*args) -> Dict[str, Any]:  # noqa: C901
     #     options=options, active_barrier=active_barrier, peval=stats.neval_bb)
     iteration += 1
   bb_handle.shutdown_executor()
+  if ms is not None:
+    ms.shutdown()
   sys.stderr = _original_stderr
   if param.is_pareto:
     rp: Optional[CandidatePoint] = None
@@ -697,7 +699,8 @@ def main(*args) -> Dict[str, Any]:  # noqa: C901
                             ).coordinates,
                             # "pmax": poll.mesh.psize_max,
                             "msize": active_barrier.meshes[state.ordered_frame_centers[0]].get_delta_mesh_size().coordinates,
-                            "HV": hv if param.is_pareto else "NA"}
+                            "HV": hv if param.is_pareto else "NA",
+                            "multisource": ms.summary() if ms is not None else None}
   return output, poll_sampler, search_sampler
 
 

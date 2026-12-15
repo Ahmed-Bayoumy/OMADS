@@ -4,7 +4,7 @@ OMADS: Optimization using Mesh Adaptive Direct Search
 | **Author:** Ahmed H. Bayoumy
 | **Release:** |release|
 | **Source:** https://github.com/Ahmed-Bayoumy/OMADS
-| **DOI:** `10.5281/zenodo.23407559 <https://doi.org/10.5281/zenodo.23407559>`_
+| **DOI:** `10.5281/zenodo.23407606 <https://doi.org/10.5281/zenodo.23407606>`_
 
 Overview
 --------
@@ -42,6 +42,9 @@ Main features
 * An adaptive sampling search based on a bi-population tree-structured Parzen estimator
   (BiTPE), with Halton, Latin hypercube, simulated annealing and particle swarm alternatives.
 * Multi-objective (Pareto) studies assessed by the hypervolume indicator.
+* Multisource optimization: several codes of different cost and fidelity in one run,
+  with the `UARAF <https://github.com/Ahmed-Bayoumy/UARAF>`_ package deciding which trial
+  points need a reference evaluation (see :doc:`tutorials/multisource`).
 * Evaluation cache, opportunistic strategy, parallel evaluation, CSV logs and reproducible
   random seeds.
 
@@ -81,8 +84,8 @@ Organization of this documentation
 :doc:`benchmarking`
    The regression suite and the COCO ``bbob-constrained`` experiment.
 :doc:`tutorials/index`
-   Worked examples: test functions, constrained and multi-objective problems, external
-   simulators, parallel evaluation and post-processing.
+   Worked examples: test functions, constrained, multi-objective and multisource problems,
+   external simulators, parallel evaluation and post-processing.
 :doc:`user_guide/configuration` and :doc:`user_guide/outputs`
    Complete description of the input keys, their defaults, and the files produced by a run.
 :doc:`api/index`
@@ -116,8 +119,8 @@ If OMADS contributes to published work, please cite it as follows.
      title     = {OMADS: Optimization using Mesh Adaptive Direct Search},
      year      = {2022},
      publisher = {GitHub},
-     version   = {2610},
-     doi       = {10.5281/zenodo.23407559},
+     version   = {2612.1},
+     doi       = {10.5281/zenodo.23407606},
      url       = {https://github.com/Ahmed-Bayoumy/OMADS}
    }
 

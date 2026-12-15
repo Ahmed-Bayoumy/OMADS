@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OMADS._barriers._barriers &#8212; OMADS 2610</title>
+    <title>OMADS._barriers._barriers &#8212; OMADS 2612.1</title>
   
   
   
@@ -31,8 +31,8 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/proof.css" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.min.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2ebac5eb" />
   
@@ -42,12 +42,12 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=c14009a4"></script>
+    <script src="../../../_static/documentation_options.js?v=71ff3980"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/OMADS/_barriers/_barriers';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -55,7 +55,7 @@
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2610" />
+  <meta name="docsearch:version" content="2612.1" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -125,8 +125,8 @@
     
     
     
-    <img src="../../../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2610 - Home"/>
-    <img src="../../../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2610 - Home"/>
+    <img src="../../../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2612.1 - Home"/>
+    <img src="../../../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2612.1 - Home"/>
   
   
 </a></div>
@@ -462,16 +462,16 @@
 <span class="sd">#  email: ahmed.bayoumy@mail.mcgill.ca                                                #</span>
 <span class="sd">#                                                                                     #</span>
 <span class="sd">#  This program is free software: you can redistribute it and/or modify it under the  #</span>
-<span class="sd">#  terms of the GNU General Public License as published by the Free Software   #</span>
+<span class="sd">#  terms of the GNU General Public License as published by the Free Software          #</span>
 <span class="sd">#  Foundation, either version 3 of the License, or (at your option) any later         #</span>
 <span class="sd">#  version.                                                                           #</span>
 <span class="sd">#                                                                                     #</span>
 <span class="sd">#  This program is distributed in the hope that it will be useful, but WITHOUT ANY    #</span>
 <span class="sd">#  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A    #</span>
-<span class="sd">#  PARTICULAR PURPOSE.  See the GNU General Public License for more details.   #</span>
+<span class="sd">#  PARTICULAR PURPOSE.  See the GNU General Public License for more details.          #</span>
 <span class="sd">#                                                                                     #</span>
-<span class="sd">#  You should have received a copy of the GNU General Public License along     #</span>
-<span class="sd">#  with this program. If not, see &lt;https://www.gnu.org/licenses/&gt;.     #</span>
+<span class="sd">#  You should have received a copy of the GNU General Public License along            #</span>
+<span class="sd">#  with this program. If not, see &lt;https://www.gnu.org/licenses/&gt;.                    #</span>
 <span class="sd">#                                                                                     #</span>
 <span class="sd">#  You can find information on OMADS at                                               #</span>
 <span class="sd">#  https://github.com/Ahmed-Bayoumy/OMADS                                             #</span>
@@ -489,6 +489,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._setup._parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parameters</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._setup._options</span><span class="w"> </span><span class="kn">import</span> <span class="n">Options</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._mesh._mesh</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mesh</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._points._point</span><span class="w"> </span><span class="kn">import</span> <span class="n">coordinates_signature</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">parent_indices</span><span class="p">(</span>
@@ -605,8 +606,8 @@
     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_elements</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
 
   <span class="k">def</span><span class="w"> </span><span class="nf">add_to_candidates_table</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">CandidatePoint</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="o">!=</span> <span class="nb">hash</span><span class="p">(</span><span class="nb">tuple</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_coords</span><span class="p">))):</span>
-      <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="o">=</span> <span class="nb">hash</span><span class="p">(</span><span class="nb">tuple</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_coords</span><span class="p">)))</span>
+    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="o">!=</span> <span class="n">coordinates_signature</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_coords</span><span class="p">):</span>
+      <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="o">=</span> <span class="n">coordinates_signature</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_coords</span><span class="p">)</span>
     <span class="c1"># Safeguard to avoid saving duplicates</span>
     <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sig_to_index</span><span class="p">:</span>
       <span class="bp">self</span><span class="o">.</span><span class="n">update_candidate_in_cache</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
@@ -618,8 +619,8 @@
       <span class="bp">self</span><span class="o">.</span><span class="n">_last_index</span> <span class="o">=</span> <span class="n">index</span>
 
   <span class="k">def</span><span class="w"> </span><span class="nf">add_to_candidates_table_index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">CandidatePoint</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="o">!=</span> <span class="nb">hash</span><span class="p">(</span><span class="nb">tuple</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_coords</span><span class="p">))):</span>
-      <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="o">=</span> <span class="nb">hash</span><span class="p">(</span><span class="nb">tuple</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_coords</span><span class="p">)))</span>
+    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="o">!=</span> <span class="n">coordinates_signature</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_coords</span><span class="p">):</span>
+      <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="o">=</span> <span class="n">coordinates_signature</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_coords</span><span class="p">)</span>
     <span class="c1"># Safeguard to avoid saving duplicates</span>
     <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sig_to_index</span><span class="p">:</span>
       <span class="bp">self</span><span class="o">.</span><span class="n">update_candidate_in_cache</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
@@ -634,8 +635,8 @@
       <span class="bp">self</span><span class="o">.</span><span class="n">_last_index</span> <span class="o">=</span> <span class="n">index</span>
 
   <span class="k">def</span><span class="w"> </span><span class="nf">update_candidate_in_cache</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">CandidatePoint</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="o">!=</span> <span class="nb">hash</span><span class="p">(</span><span class="nb">tuple</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_coords</span><span class="p">))):</span>
-      <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="o">=</span> <span class="nb">hash</span><span class="p">(</span><span class="nb">tuple</span><span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">_coords</span><span class="p">)))</span>
+    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="o">!=</span> <span class="n">coordinates_signature</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_coords</span><span class="p">):</span>
+      <span class="n">x</span><span class="o">.</span><span class="n">signature</span> <span class="o">=</span> <span class="n">coordinates_signature</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">_coords</span><span class="p">)</span>
     <span class="n">index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sig_to_index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">signature</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_elements</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
       <span class="bp">self</span><span class="o">.</span><span class="n">_elements</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
@@ -708,7 +709,9 @@
     <span class="c1"># self.elements = [None] * max_size  # placeholder for CandidatePoint</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">meshes</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">max_size</span>    <span class="c1"># placeholder for Mesh</span>
     <span class="c1"># Assuming parent indexes are integers</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">parent_indexes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">max_size</span>
+    <span class="c1"># Index of the frame center each element was generated from; -1: none</span>
+    <span class="c1"># (or forgotten after an unsuccessful iteration).</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">parent_indexes</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">max_size</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">within_fk</span> <span class="o">=</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">*</span> <span class="n">max_size</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">within_uk</span> <span class="o">=</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">*</span> <span class="n">max_size</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">within_ik</span> <span class="o">=</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">*</span> <span class="n">max_size</span>
@@ -762,6 +765,16 @@
     <span class="n">ik_list</span> <span class="o">=</span> <span class="n">ik</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">ik</span><span class="p">,</span> <span class="s2">"tolist"</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">ik</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">fk_list</span> <span class="o">+</span> <span class="n">ik_list</span>
 
+<div class="viewcode-block" id="AdaptiveBarrier.pareto_points">
+<a class="viewcode-back" href="../../../api/components.html#OMADS._barriers._barriers.AdaptiveBarrier.pareto_points">[docs]</a>
+  <span class="k">def</span><span class="w"> </span><span class="nf">pareto_points</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">CandidatePoint</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The current Pareto front approximation: the feasible non-dominated</span>
+<span class="sd">    points, or the best infeasible ones while no feasible point is known."""</span>
+    <span class="n">fk</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_fk</span><span class="p">()</span>
+    <span class="n">points</span> <span class="o">=</span> <span class="n">fk</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fk</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_ik</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">points</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="s2">"tolist"</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">points</span><span class="p">)</span></div>
+
+
   <span class="k">def</span><span class="w"> </span><span class="nf">get_filled_elements</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
     <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="p">:</span>
@@ -787,8 +800,8 @@
     <span class="c1"># whole method O(n^2) in the number of accumulated feasible points, and</span>
     <span class="c1"># get progressively slower every iteration as the barrier grows).</span>
     <span class="n">fh_indices</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">last_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">within_fk</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">get_raw</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+        <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">within_fk</span><span class="p">[:</span><span class="bp">self</span><span class="o">.</span><span class="n">last_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]))</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">get_raw</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
     <span class="n">nb_elements_in_fh</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">fh_indices</span><span class="p">)</span>
 
     <span class="c1"># Empty set case</span>
@@ -827,6 +840,23 @@
       <span class="bp">self</span><span class="o">.</span><span class="n">within_fk</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">last_index</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="k">return</span> <span class="n">insertion_flag</span>
+
+<div class="viewcode-block" id="AdaptiveBarrier.add_failed">
+<a class="viewcode-back" href="../../../api/components.html#OMADS._barriers._barriers.AdaptiveBarrier.add_failed">[docs]</a>
+  <span class="k">def</span><span class="w"> </span><span class="nf">add_failed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">CandidatePoint</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="n">Mesh</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Record a point whose evaluation failed.</span>
+
+<span class="sd">    It takes the next element slot, as every evaluated point does (so the</span>
+<span class="sd">    barrier stays index-aligned with the cache), but joins none of the</span>
+<span class="sd">    feasible, filter or best infeasible sets. No insertion flag: the step</span>
+<span class="sd">    counts it as unsuccessful."""</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">check_dimension</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">check_is_full</span><span class="p">()</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">last_index</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">last_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">meshes</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">last_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span></div>
+
 
   <span class="k">def</span><span class="w"> </span><span class="nf">add_infeasible</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="n">CandidatePoint</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="n">Mesh</span><span class="p">):</span>  <span class="c1"># noqa: C901</span>
     <span class="c1"># Preliminary checks</span>
@@ -939,7 +969,7 @@
 
   <span class="k">def</span><span class="w"> </span><span class="nf">_update_ik_set_after_insertion</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
     <span class="n">candidate</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">get_raw</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">last_index</span><span class="p">)</span>
-    <span class="n">domination_flags</span> <span class="o">=</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">last_index</span>  <span class="c1"># Initialize with False</span>
+    <span class="n">dominated_indices</span> <span class="o">=</span> <span class="p">[]</span>
 
     <span class="n">insert</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">insertion_flag</span> <span class="o">=</span> <span class="n">INSERTION_FLAG</span><span class="o">.</span><span class="n">IMPROVES</span>
@@ -950,18 +980,18 @@
         <span class="n">comp_flag</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_private_compare_ik_elements</span><span class="p">(</span>
             <span class="n">candidate</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">get_raw</span><span class="p">(</span><span class="n">index</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">comp_flag</span> <span class="o">==</span> <span class="n">COMPARE_TYPE</span><span class="o">.</span><span class="n">DOMINATING</span><span class="p">:</span>
-          <span class="n">domination_flags</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+          <span class="n">dominated_indices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">index</span><span class="p">)</span>
           <span class="n">insertion_flag</span> <span class="o">=</span> <span class="n">INSERTION_FLAG</span><span class="o">.</span><span class="n">DOMINATES</span>
         <span class="k">elif</span> <span class="n">comp_flag</span> <span class="ow">in</span> <span class="p">[</span><span class="n">COMPARE_TYPE</span><span class="o">.</span><span class="n">DOMINATED</span><span class="p">,</span> <span class="n">COMPARE_TYPE</span><span class="o">.</span><span class="n">EQUAL</span><span class="p">]:</span>
           <span class="n">insertion_flag</span> <span class="o">=</span> <span class="n">INSERTION_FLAG</span><span class="o">.</span><span class="n">IS_DOMINATED</span>
           <span class="n">insert</span> <span class="o">=</span> <span class="kc">False</span>
           <span class="k">break</span>
 
-    <span class="c1"># Update the set of best infeasible points (ik)</span>
-    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">flag</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">domination_flags</span><span class="p">):</span>
-      <span class="k">if</span> <span class="n">flag</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">within_ik</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
-      <span class="k">else</span><span class="p">:</span>
+    <span class="c1"># Update the set of best infeasible points (ik): only the elements the</span>
+    <span class="c1"># candidate dominates leave it; the others stay. (A dominated candidate</span>
+    <span class="c1"># cannot dominate any ik element, since ik is mutually non-dominated.)</span>
+    <span class="k">if</span> <span class="n">insert</span><span class="p">:</span>
+      <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">dominated_indices</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">within_ik</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">within_ik</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">last_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">insert</span>
 
@@ -990,21 +1020,26 @@
     <span class="k">if</span> <span class="n">h_max</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
       <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"h_max cannot be negative"</span><span class="p">)</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">h_max</span> <span class="o">=</span> <span class="n">h_max</span>
+    <span class="c1"># Every element, the last one included: skipping it could leave ik empty</span>
+    <span class="c1"># while uk is not; the infeasible frame centre then fell back to element</span>
+    <span class="c1"># 0, already above the threshold, and the next unsuccessful iteration</span>
+    <span class="c1"># raised h_max to its violation (h_max must not increase).</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">last_index</span> <span class="o">+</span> <span class="mi">1</span>
 
-    <span class="n">filter_flags</span> <span class="o">=</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">last_index</span>
+    <span class="n">filter_flags</span> <span class="o">=</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span>
 
     <span class="c1"># Mark uk elements that exceed h_max</span>
-    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">is_in_uk</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">within_uk</span><span class="p">[:</span><span class="bp">self</span><span class="o">.</span><span class="n">last_index</span><span class="p">]):</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">is_in_uk</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">within_uk</span><span class="p">[:</span><span class="n">n</span><span class="p">]):</span>
       <span class="k">if</span> <span class="n">is_in_uk</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">get_raw</span><span class="p">(</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">h</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">h_max</span><span class="p">:</span>
         <span class="n">filter_flags</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="c1"># Remove all uk elements above the threshold</span>
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">last_index</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
       <span class="k">if</span> <span class="n">filter_flags</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">within_uk</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
 
     <span class="c1"># Remove all ik elements above the threshold</span>
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">last_index</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
       <span class="k">if</span> <span class="n">filter_flags</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">within_ik</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
 
@@ -1012,11 +1047,12 @@
     <span class="bp">self</span><span class="o">.</span><span class="n">_update_ik_after_h_max_setting</span><span class="p">()</span>
 
   <span class="k">def</span><span class="w"> </span><span class="nf">_update_ik_after_h_max_setting</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">is_in_uk</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">within_uk</span><span class="p">[:</span><span class="bp">self</span><span class="o">.</span><span class="n">last_index</span><span class="p">]):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">last_index</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">is_in_uk</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">within_uk</span><span class="p">[:</span><span class="n">n</span><span class="p">]):</span>
       <span class="k">if</span> <span class="n">is_in_uk</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">within_ik</span><span class="p">[</span><span class="n">index</span><span class="p">]:</span>
         <span class="c1"># Check if the element indexed by 'index' can be inserted in the set ik</span>
         <span class="n">insert</span> <span class="o">=</span> <span class="kc">True</span>
-        <span class="k">for</span> <span class="n">index_2</span><span class="p">,</span> <span class="n">is_in_uk_2</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">within_uk</span><span class="p">[:</span><span class="bp">self</span><span class="o">.</span><span class="n">last_index</span><span class="p">]):</span>
+        <span class="k">for</span> <span class="n">index_2</span><span class="p">,</span> <span class="n">is_in_uk_2</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">within_uk</span><span class="p">[:</span><span class="n">n</span><span class="p">]):</span>
           <span class="k">if</span> <span class="n">is_in_uk_2</span> <span class="ow">and</span> <span class="n">index</span> <span class="o">!=</span> <span class="n">index_2</span><span class="p">:</span>
             <span class="n">comp_flag</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_private_compare_ik_elements</span><span class="p">(</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">get_raw</span><span class="p">(</span><span class="n">index</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">get_raw</span><span class="p">(</span><span class="n">index_2</span><span class="p">))</span>
@@ -1027,9 +1063,10 @@
               <span class="k">break</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">within_ik</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">insert</span>
 
-  <span class="k">def</span><span class="w"> </span><span class="nf">frame_centers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">w</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">use_dom_selection</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>  <span class="c1"># noqa: C901</span>
+  <span class="k">def</span><span class="w"> </span><span class="nf">frame_centers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">w</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">use_dom_selection</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># noqa: C901</span>
+                    <span class="n">w_plus</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">):</span>
     <span class="c1"># TODO: Syncing the mesh updates conducted on active barrier elements last index with the center index selected below</span>
-    <span class="n">feasible_index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">feasible_frame_center</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+    <span class="n">feasible_index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">feasible_frame_center</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">w_plus</span><span class="o">=</span><span class="n">w_plus</span><span class="p">)</span>
 
     <span class="n">infeasible_index</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">if</span> <span class="n">feasible_index</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
@@ -1055,7 +1092,7 @@
               <span class="n">tmp_dist</span> <span class="o">=</span> <span class="n">tmp_dom_distance</span>
 
         <span class="k">if</span> <span class="n">tmp_dist</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-          <span class="n">tmp_ind</span> <span class="o">=</span> <span class="mi">0</span>
+          <span class="n">tmp_ind</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
           <span class="n">tmp_dist</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s1">'inf'</span><span class="p">)</span>
           <span class="k">for</span> <span class="n">ind</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">last_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">within_ik</span><span class="p">[</span><span class="n">ind</span><span class="p">]:</span>
@@ -1067,7 +1104,7 @@
                 <span class="n">tmp_dist</span> <span class="o">=</span> <span class="n">tmp_dom_distance</span>
         <span class="n">infeasible_index</span> <span class="o">=</span> <span class="n">tmp_ind</span>
       <span class="k">else</span><span class="p">:</span>
-        <span class="n">tmp_ind</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">tmp_ind</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
         <span class="n">tmp_dist</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s1">'inf'</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">ind</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">last_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
           <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">within_ik</span><span class="p">[</span><span class="n">ind</span><span class="p">]:</span>
@@ -1081,32 +1118,48 @@
 
     <span class="k">return</span> <span class="p">{</span><span class="s2">"feasible"</span><span class="p">:</span> <span class="n">feasible_index</span><span class="p">,</span> <span class="s2">"infeasible"</span><span class="p">:</span> <span class="n">infeasible_index</span><span class="p">}</span>
 
-  <span class="k">def</span><span class="w"> </span><span class="nf">feasible_frame_center</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">w</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>  <span class="c1"># noqa: C901</span>
-    <span class="c1"># Get the feasible points (fh)</span>
-    <span class="n">fh</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_fk</span><span class="p">()</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fh</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<div class="viewcode-block" id="AdaptiveBarrier.feasible_frame_center">
+<a class="viewcode-back" href="../../../api/components.html#OMADS._barriers._barriers.AdaptiveBarrier.feasible_frame_center">[docs]</a>
+  <span class="k">def</span><span class="w"> </span><span class="nf">feasible_frame_center</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">w</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>  <span class="c1"># noqa: C901</span>
+                            <span class="n">w_plus</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Current incumbent selection of DMulti-MADS (Bigeon et al. 2021,</span>
+<span class="sd">    Alg. 4). Candidates have a frame size at least tau**w_plus times the</span>
+<span class="sd">    largest one (or 10**-w when the legacy `w` is given)."""</span>
+    <span class="c1"># Indices of the feasible points (fh), straight from the flags (get_fk</span>
+    <span class="c1"># would clone the whole front every iteration)</span>
+    <span class="n">fk_indexes</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">within_fk</span><span class="p">[:</span><span class="bp">self</span><span class="o">.</span><span class="n">last_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]))]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fk_indexes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
       <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
 
-    <span class="n">fk_indexes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parentindices</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="p">,</span> <span class="n">fh</span><span class="p">)</span>
-
-    <span class="c1"># Get maximum mesh size value</span>
+    <span class="c1"># Get maximum mesh size value (the infinity norm of every frame size is</span>
+    <span class="c1"># computed once: this runs every iteration over the whole front)</span>
+    <span class="n">frame_norms</span> <span class="o">=</span> <span class="p">{</span><span class="n">ind</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">meshes</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="o">.</span><span class="n">get_frame_size_parameter</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))))</span>
+        <span class="k">for</span> <span class="n">ind</span> <span class="ow">in</span> <span class="n">fk_indexes</span><span class="p">}</span>
     <span class="n">fh_Δ_max</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">ind_Δ_max</span> <span class="o">=</span> <span class="n">fk_indexes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="k">for</span> <span class="n">ind</span> <span class="ow">in</span> <span class="n">fk_indexes</span><span class="p">:</span>
-      <span class="n">Δ_val</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span>
-          <span class="bp">self</span><span class="o">.</span><span class="n">meshes</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="o">.</span><span class="n">get_frame_size_parameter</span><span class="p">(),</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
-      <span class="n">fh_Δ_max</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">fh_Δ_max</span><span class="p">,</span> <span class="n">Δ_val</span><span class="p">)</span>
+      <span class="n">Δ_val</span> <span class="o">=</span> <span class="n">frame_norms</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span>
+      <span class="k">if</span> <span class="n">Δ_val</span> <span class="o">&gt;</span> <span class="n">fh_Δ_max</span><span class="p">:</span>
+        <span class="n">fh_Δ_max</span><span class="p">,</span> <span class="n">ind_Δ_max</span> <span class="o">=</span> <span class="n">Δ_val</span><span class="p">,</span> <span class="n">ind</span>
+    <span class="k">if</span> <span class="n">w</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+      <span class="n">Δ_threshold</span> <span class="o">=</span> <span class="mf">10.0</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="n">w</span><span class="p">)</span> <span class="o">*</span> <span class="n">fh_Δ_max</span>
+    <span class="k">else</span><span class="p">:</span>
+      <span class="n">Δ_threshold</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">meshes</span><span class="p">[</span><span class="n">ind_Δ_max</span><span class="p">]</span><span class="o">.</span><span class="n">frame_size_after_refinements</span><span class="p">(</span>
+          <span class="n">fh_Δ_max</span><span class="p">,</span> <span class="n">w_plus</span><span class="p">)</span>
 
     <span class="c1"># Select candidates</span>
     <span class="n">fh_selected_indexes</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">ind</span> <span class="ow">in</span> <span class="n">fk_indexes</span><span class="p">:</span>
-      <span class="n">fh_elt_mesh</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">meshes</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span>
-      <span class="n">Δ_val</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">fh_elt_mesh</span><span class="o">.</span><span class="n">get_frame_size_parameter</span><span class="p">(),</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
-      <span class="k">if</span> <span class="p">(</span><span class="mf">10.0</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="n">w</span><span class="p">)</span> <span class="o">*</span> <span class="n">fh_Δ_max</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">Δ_val</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">fh_elt_mesh</span><span class="o">.</span><span class="n">check_mesh_for_stopping</span><span class="p">():</span>
+      <span class="k">if</span> <span class="n">Δ_threshold</span> <span class="o">&lt;=</span> <span class="n">frame_norms</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span> <span class="ow">and</span>               <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">meshes</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="o">.</span><span class="n">check_mesh_for_stopping</span><span class="p">():</span>
         <span class="n">fh_selected_indexes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ind</span><span class="p">)</span>
 
-    <span class="c1"># The selection must always work</span>
+    <span class="c1"># The selection must always work: with every frame below the stopping</span>
+    <span class="c1"># threshold, return an element with the largest frame size (Bigeon et al.</span>
+    <span class="c1"># 2021, remark after Alg. 4); the run then stops at the next iteration.</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fh_selected_indexes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-      <span class="k">return</span> <span class="n">fk_indexes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+      <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">fk_indexes</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">ind</span><span class="p">:</span> <span class="n">frame_norms</span><span class="p">[</span><span class="n">ind</span><span class="p">])</span>
 
     <span class="c1"># Only one point</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fh_selected_indexes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
@@ -1116,7 +1169,8 @@
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fh_selected_indexes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">fk_indexes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
       <span class="n">v1f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">get_raw</span><span class="p">(</span><span class="n">fh_selected_indexes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">f</span>
       <span class="n">v2f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">get_raw</span><span class="p">(</span><span class="n">fh_selected_indexes</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">f</span>
-      <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">v1f</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">v2f</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">):</span>
+      <span class="c1"># Alg. 4: the point with the largest objective value, max_i f_i(x^j)</span>
+      <span class="k">if</span> <span class="nb">max</span><span class="p">(</span><span class="n">v1f</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">max</span><span class="p">(</span><span class="n">v2f</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">fh_selected_indexes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
       <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">fh_selected_indexes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
@@ -1125,40 +1179,48 @@
     <span class="n">frame_ind</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
     <span class="n">maximum_gap</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span>  <span class="c1"># negative to deal with the case where two points in fh_selected_indexes</span>
 
+    <span class="c1"># Vectorized over the front (it runs every iteration and the front can</span>
+    <span class="c1"># hold thousands of points); same rule as the loop of Alg. 4: interior</span>
+    <span class="c1"># points in increasing order of the objective with "&gt;=" (the last of</span>
+    <span class="c1"># equal largest gaps wins), then the two extreme points with "&gt;".</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">get_raw</span><span class="p">(</span><span class="n">ind</span><span class="p">)</span><span class="o">.</span><span class="n">f</span> <span class="k">for</span> <span class="n">ind</span> <span class="ow">in</span> <span class="n">fk_indexes</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">fk_indexes</span><span class="p">)</span>
+    <span class="n">selected</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">fh_selected_indexes</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dims</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
-      <span class="n">fvalues</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">get_raw</span><span class="p">(</span><span class="n">ind</span><span class="p">)</span><span class="o">.</span><span class="n">f</span><span class="p">[</span><span class="n">obj</span><span class="p">],</span> <span class="n">ind</span><span class="p">)</span>
-                         <span class="k">for</span> <span class="n">ind</span> <span class="ow">in</span> <span class="n">fk_indexes</span><span class="p">])</span>
-      <span class="n">sorted_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">fvalues</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
-      <span class="n">fvalues</span> <span class="o">=</span> <span class="n">fvalues</span><span class="p">[</span><span class="n">sorted_indices</span><span class="p">]</span>
+      <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">F</span><span class="p">[:,</span> <span class="n">obj</span><span class="p">])</span>
+      <span class="n">v</span><span class="p">,</span> <span class="n">ids_o</span><span class="p">,</span> <span class="n">sel_o</span> <span class="o">=</span> <span class="n">F</span><span class="p">[</span><span class="n">order</span><span class="p">,</span> <span class="n">obj</span><span class="p">],</span> <span class="n">ids</span><span class="p">[</span><span class="n">order</span><span class="p">],</span> <span class="n">selected</span><span class="p">[</span><span class="n">order</span><span class="p">]</span>
 
       <span class="c1"># Get extreme points according to one objective</span>
-      <span class="n">fmin</span> <span class="o">=</span> <span class="n">fvalues</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
-      <span class="n">fmax</span> <span class="o">=</span> <span class="n">fvalues</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+      <span class="n">fmin</span><span class="p">,</span> <span class="n">fmax</span> <span class="o">=</span> <span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">v</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
       <span class="c1"># Can happen for example when we have several minima or for more than three objectives</span>
       <span class="k">if</span> <span class="n">fmin</span> <span class="o">==</span> <span class="n">fmax</span><span class="p">:</span>
         <span class="n">fmin</span> <span class="o">=</span> <span class="mf">0.0</span>
         <span class="n">fmax</span> <span class="o">=</span> <span class="mf">1.0</span>
+      <span class="n">span</span> <span class="o">=</span> <span class="n">fmax</span> <span class="o">-</span> <span class="n">fmin</span>
 
       <span class="c1"># Intermediate points</span>
-      <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">fvalues</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
-        <span class="n">current_gap</span> <span class="o">=</span> <span class="p">(</span><span class="n">fvalues</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">fvalues</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">fmax</span> <span class="o">-</span> <span class="n">fmin</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">fvalues</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="n">fh_selected_indexes</span> <span class="ow">and</span> <span class="n">current_gap</span> <span class="o">&gt;=</span> <span class="n">maximum_gap</span><span class="p">:</span>
-          <span class="n">maximum_gap</span> <span class="o">=</span> <span class="n">current_gap</span>
-          <span class="n">frame_ind</span> <span class="o">=</span> <span class="n">fvalues</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+      <span class="n">cand</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">sel_o</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+      <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cand</span><span class="p">):</span>
+        <span class="n">gaps</span> <span class="o">=</span> <span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">cand</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">v</span><span class="p">[</span><span class="n">cand</span><span class="p">])</span> <span class="o">/</span> <span class="n">span</span>
+        <span class="n">gmax</span> <span class="o">=</span> <span class="n">gaps</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">gmax</span> <span class="o">&gt;=</span> <span class="n">maximum_gap</span><span class="p">:</span>
+          <span class="n">maximum_gap</span> <span class="o">=</span> <span class="n">gmax</span>
+          <span class="n">frame_ind</span> <span class="o">=</span> <span class="n">ids_o</span><span class="p">[</span><span class="n">cand</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">gaps</span> <span class="o">==</span> <span class="n">gmax</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
 
       <span class="c1"># Extreme points</span>
-      <span class="n">current_gap</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">fvalues</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">fvalues</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">fmax</span> <span class="o">-</span> <span class="n">fmin</span><span class="p">)</span>
-      <span class="k">if</span> <span class="n">fvalues</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="n">fh_selected_indexes</span> <span class="ow">and</span> <span class="n">current_gap</span> <span class="o">&gt;</span> <span class="n">maximum_gap</span><span class="p">:</span>
+      <span class="n">current_gap</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">v</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span> <span class="o">/</span> <span class="n">span</span>
+      <span class="k">if</span> <span class="n">sel_o</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">and</span> <span class="n">current_gap</span> <span class="o">&gt;</span> <span class="n">maximum_gap</span><span class="p">:</span>
         <span class="n">maximum_gap</span> <span class="o">=</span> <span class="n">current_gap</span>
-        <span class="n">frame_ind</span> <span class="o">=</span> <span class="n">fvalues</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">frame_ind</span> <span class="o">=</span> <span class="n">ids_o</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
-      <span class="n">current_gap</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">fvalues</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">fvalues</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="p">(</span><span class="n">fmax</span> <span class="o">-</span> <span class="n">fmin</span><span class="p">)</span>
-      <span class="k">if</span> <span class="n">fvalues</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="n">fh_selected_indexes</span> <span class="ow">and</span> <span class="n">current_gap</span> <span class="o">&gt;</span> <span class="n">maximum_gap</span><span class="p">:</span>
+      <span class="n">current_gap</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">span</span>
+      <span class="k">if</span> <span class="n">sel_o</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">and</span> <span class="n">current_gap</span> <span class="o">&gt;</span> <span class="n">maximum_gap</span><span class="p">:</span>
         <span class="n">maximum_gap</span> <span class="o">=</span> <span class="n">current_gap</span>
-        <span class="n">frame_ind</span> <span class="o">=</span> <span class="n">fvalues</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">frame_ind</span> <span class="o">=</span> <span class="n">ids_o</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
-    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">frame_ind</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">frame_ind</span><span class="p">)</span></div>
+
 
   <span class="k">def</span><span class="w"> </span><span class="nf">infeasible_frame_center</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>  <span class="c1"># noqa: C901</span>
     <span class="c1"># Get the infeasible points (uk)</span>
@@ -1198,7 +1260,7 @@
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ik_selected_indexes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">ik_indexes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
       <span class="n">v1f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">get_raw</span><span class="p">(</span><span class="n">ik_selected_indexes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">f</span>
       <span class="n">v2f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">get_raw</span><span class="p">(</span><span class="n">ik_selected_indexes</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">f</span>
-      <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">v1f</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">v2f</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">):</span>
+      <span class="k">if</span> <span class="nb">max</span><span class="p">(</span><span class="n">v1f</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">max</span><span class="p">(</span><span class="n">v2f</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">ik_selected_indexes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
       <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">ik_selected_indexes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
@@ -1352,7 +1414,7 @@
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     <br/>
   </p>
 </div>

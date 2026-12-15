@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OMADS._utils._globals &#8212; OMADS 2610</title>
+    <title>OMADS._utils._globals &#8212; OMADS 2612.1</title>
   
   
   
@@ -31,8 +31,8 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/proof.css" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.min.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2ebac5eb" />
   
@@ -42,12 +42,12 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=c14009a4"></script>
+    <script src="../../../_static/documentation_options.js?v=71ff3980"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/OMADS/_utils/_globals';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -55,7 +55,7 @@
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2610" />
+  <meta name="docsearch:version" content="2612.1" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -125,8 +125,8 @@
     
     
     
-    <img src="../../../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2610 - Home"/>
-    <img src="../../../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2610 - Home"/>
+    <img src="../../../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2612.1 - Home"/>
+    <img src="../../../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2612.1 - Home"/>
   
   
 </a></div>
@@ -462,16 +462,16 @@
 <span class="sd">#  email: ahmed.bayoumy@mail.mcgill.ca                                                #</span>
 <span class="sd">#                                                                                     #</span>
 <span class="sd">#  This program is free software: you can redistribute it and/or modify it under the  #</span>
-<span class="sd">#  terms of the GNU General Public License as published by the Free Software   #</span>
+<span class="sd">#  terms of the GNU General Public License as published by the Free Software          #</span>
 <span class="sd">#  Foundation, either version 3 of the License, or (at your option) any later         #</span>
 <span class="sd">#  version.                                                                           #</span>
 <span class="sd">#                                                                                     #</span>
 <span class="sd">#  This program is distributed in the hope that it will be useful, but WITHOUT ANY    #</span>
 <span class="sd">#  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A    #</span>
-<span class="sd">#  PARTICULAR PURPOSE.  See the GNU General Public License for more details.   #</span>
+<span class="sd">#  PARTICULAR PURPOSE.  See the GNU General Public License for more details.          #</span>
 <span class="sd">#                                                                                     #</span>
-<span class="sd">#  You should have received a copy of the GNU General Public License along     #</span>
-<span class="sd">#  with this program. If not, see &lt;https://www.gnu.org/licenses/&gt;.     #</span>
+<span class="sd">#  You should have received a copy of the GNU General Public License along            #</span>
+<span class="sd">#  with this program. If not, see &lt;https://www.gnu.org/licenses/&gt;.                    #</span>
 <span class="sd">#                                                                                     #</span>
 <span class="sd">#  You can find information on OMADS at                                               #</span>
 <span class="sd">#  https://github.com/Ahmed-Bayoumy/OMADS                                             #</span>
@@ -492,6 +492,18 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">PassException</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
 <span class="w">  </span><span class="sd">"""Custom exception that can be used to pass silently."""</span>
   <span class="k">pass</span></div>
+
+
+
+<div class="viewcode-block" id="StopEvaluation">
+<a class="viewcode-back" href="../../../api/constants.html#OMADS._utils._globals.StopEvaluation">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">StopEvaluation</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">  </span><span class="sd">"""Raised from a callable blackbox to stop the run.</span>
+
+<span class="sd">  Any other exception raised by the blackbox marks that evaluation as failed</span>
+<span class="sd">  and the run goes on; this one propagates out of ``mads.main``,</span>
+<span class="sd">  ``poll.main`` and ``search.main``.</span>
+<span class="sd">  """</span></div>
 
 
 
@@ -865,7 +877,7 @@
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     <br/>
   </p>
 </div>

@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OMADS._setup._options &#8212; OMADS 2610</title>
+    <title>OMADS._setup._options &#8212; OMADS 2612.1</title>
   
   
   
@@ -31,8 +31,8 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/proof.css" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.min.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2ebac5eb" />
   
@@ -42,12 +42,12 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=c14009a4"></script>
+    <script src="../../../_static/documentation_options.js?v=71ff3980"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/OMADS/_setup/_options';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -55,7 +55,7 @@
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2610" />
+  <meta name="docsearch:version" content="2612.1" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -125,8 +125,8 @@
     
     
     
-    <img src="../../../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2610 - Home"/>
-    <img src="../../../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2610 - Home"/>
+    <img src="../../../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2612.1 - Home"/>
+    <img src="../../../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2612.1 - Home"/>
   
   
 </a></div>
@@ -462,16 +462,16 @@
 <span class="sd">#  email: ahmed.bayoumy@mail.mcgill.ca                                                #</span>
 <span class="sd">#                                                                                     #</span>
 <span class="sd">#  This program is free software: you can redistribute it and/or modify it under the  #</span>
-<span class="sd">#  terms of the GNU General Public License as published by the Free Software   #</span>
+<span class="sd">#  terms of the GNU General Public License as published by the Free Software          #</span>
 <span class="sd">#  Foundation, either version 3 of the License, or (at your option) any later         #</span>
 <span class="sd">#  version.                                                                           #</span>
 <span class="sd">#                                                                                     #</span>
 <span class="sd">#  This program is distributed in the hope that it will be useful, but WITHOUT ANY    #</span>
 <span class="sd">#  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A    #</span>
-<span class="sd">#  PARTICULAR PURPOSE.  See the GNU General Public License for more details.   #</span>
+<span class="sd">#  PARTICULAR PURPOSE.  See the GNU General Public License for more details.          #</span>
 <span class="sd">#                                                                                     #</span>
-<span class="sd">#  You should have received a copy of the GNU General Public License along     #</span>
-<span class="sd">#  with this program. If not, see &lt;https://www.gnu.org/licenses/&gt;.     #</span>
+<span class="sd">#  You should have received a copy of the GNU General Public License along            #</span>
+<span class="sd">#  with this program. If not, see &lt;https://www.gnu.org/licenses/&gt;.                    #</span>
 <span class="sd">#                                                                                     #</span>
 <span class="sd">#  You can find information on OMADS at                                               #</span>
 <span class="sd">#  https://github.com/Ahmed-Bayoumy/OMADS                                             #</span>
@@ -479,7 +479,7 @@
 <span class="sd"># ------------------------------------------------------------------------------------#</span>
 <span class="sd">"""</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span>
 
 
 <div class="viewcode-block" id="Options">
@@ -500,7 +500,9 @@
 <span class="sd">      ``mads`` and ``search`` solvers to locate frame centres)</span>
 <span class="sd">    :param collect_y: Reserved (collect coupling variables for DMDO)</span>
 <span class="sd">    :param rich_direction: Use random Householder poll directions, which are</span>
-<span class="sd">      asymptotically dense</span>
+<span class="sd">      asymptotically dense. None (default): True for multiobjective problems</span>
+<span class="sd">      (``nobj &gt; 1``, as DMulti-MADS requires for its convergence analysis),</span>
+<span class="sd">      False otherwise</span>
 <span class="sd">    :param precision: Floating-point precision: "high", "medium" or "low"</span>
 <span class="sd">    :param save_results: Write every evaluation to</span>
 <span class="sd">      ``&lt;post_dir&gt;/&lt;name&gt;_run/&lt;name&gt;_all.out``</span>
@@ -526,10 +528,36 @@
 <span class="sd">    :param use_dom_trigger: Choose the primary frame centre with the</span>
 <span class="sd">      dominance-distance trigger of the progressive barrier</span>
 <span class="sd">    :param direction_type: Poll directions: "ORTHO_2N" (2n orthogonal</span>
-<span class="sd">      directions) or "ORTHO_N+1" (n of them plus their negative sum; real</span>
-<span class="sd">      variables only, falls back to ORTHO_2N otherwise)</span>
+<span class="sd">      directions) or "N+1" (n orthogonal directions plus their negative sum,</span>
+<span class="sd">      which is not orthogonal to them; real variables only, falls back to</span>
+<span class="sd">      ORTHO_2N otherwise). After a success, both sets are ordered by their</span>
+<span class="sd">      angle with the last successful step, and the N+1 basis takes from each</span>
+<span class="sd">      pair of opposite directions the one closer to it. None (default): "N+1"</span>
+<span class="sd">      for multiobjective problems (``nobj &gt; 1``, as in DMulti-MADS),</span>
+<span class="sd">      "ORTHO_2N" otherwise. The former name "ORTHO_N+1" is still accepted</span>
+<span class="sd">    :param snap_to_bounds: Replace a poll or speculative point outside the</span>
+<span class="sd">      bounds by the closest mesh point inside them (as NOMAD does). False:</span>
+<span class="sd">      drop it unevaluated, the extreme barrier of DMulti-MADS (f = +inf</span>
+<span class="sd">      outside the bounds)</span>
 <span class="sd">    :param search_every: In ``mads``, run the sampling search only after every</span>
 <span class="sd">      ``search_every``-th consecutive unsuccessful poll (1: after every one)</span>
+<span class="sd">    :param on_min_mesh: In ``mads``, what to do when the poll or mesh size</span>
+<span class="sd">      falls below ``tol`` before the budget is used: "stop" ends the run;</span>
+<span class="sd">      "search" keeps running the sampling search with the initial mesh around</span>
+<span class="sd">      the incumbent, and resumes the MADS iterations at its first improvement</span>
+<span class="sd">    :param mo_search: For multiobjective problems, run the quadratic model</span>
+<span class="sd">      search (a point predicted to dominate the frame centre, and the</span>
+<span class="sd">      minimizer of one objective's model from an extreme point of the front)</span>
+<span class="sd">      and the middle-point search with the speculative search before each</span>
+<span class="sd">      poll, in the spirit of the DMulti-MADS search strategies of NOMAD 4.</span>
+<span class="sd">      False: the speculative search alone, as in DMulti-MADS (Bigeon et al.</span>
+<span class="sd">      2021)</span>
+<span class="sd">    :param constraint_strategy: "PB" (default): the progressive barrier</span>
+<span class="sd">      handles the constraints declared ``PB``. "TWO_PHASE": the two-phase</span>
+<span class="sd">      extreme barrier of DMulti-MADS (Bigeon, Le Digabel &amp; Salomon):</span>
+<span class="sd">      minimize the constraint violation (single objective) until a feasible</span>
+<span class="sd">      point is found, then optimize from it with every constraint treated</span>
+<span class="sd">      as an extreme barrier. Needs a callable blackbox</span>
 <span class="sd">  """</span>
 
   <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
@@ -543,7 +571,7 @@
       <span class="n">check_cache</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
       <span class="n">store_cache</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
       <span class="n">collect_y</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-      <span class="n">rich_direction</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+      <span class="n">rich_direction</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
       <span class="n">precision</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"high"</span><span class="p">,</span>
       <span class="n">save_results</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
       <span class="n">save_coordinates</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
@@ -560,8 +588,12 @@
       <span class="n">use_penalty_approach</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
       <span class="n">noutbound_hits_max</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">60000</span><span class="p">,</span>
       <span class="n">use_dom_trigger</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-      <span class="n">direction_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"ORTHO_2N"</span><span class="p">,</span>
+      <span class="n">direction_type</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
       <span class="n">search_every</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+      <span class="n">snap_to_bounds</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+      <span class="n">on_min_mesh</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"stop"</span><span class="p">,</span>
+      <span class="n">mo_search</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+      <span class="n">constraint_strategy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"PB"</span><span class="p">,</span>
   <span class="p">):</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">seed</span> <span class="o">=</span> <span class="n">seed</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">budget</span> <span class="o">=</span> <span class="n">budget</span>
@@ -589,8 +621,31 @@
     <span class="bp">self</span><span class="o">.</span><span class="n">use_penalty_approach</span> <span class="o">=</span> <span class="n">use_penalty_approach</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">noutbound_hits_max</span> <span class="o">=</span> <span class="n">noutbound_hits_max</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">use_dom_trigger</span> <span class="o">=</span> <span class="n">use_dom_trigger</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">direction_type</span> <span class="o">=</span> <span class="n">direction_type</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">search_every</span> <span class="o">=</span> <span class="n">search_every</span></div>
+    <span class="c1"># "ORTHO_N+1" is the former name of the N+1 set, kept for old inputs.</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">direction_type</span> <span class="o">=</span> <span class="s2">"N+1"</span> <span class="k">if</span> <span class="n">direction_type</span> <span class="o">==</span> <span class="s2">"ORTHO_N+1"</span> <span class="k">else</span> <span class="n">direction_type</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">search_every</span> <span class="o">=</span> <span class="n">search_every</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">snap_to_bounds</span> <span class="o">=</span> <span class="n">snap_to_bounds</span>
+    <span class="k">if</span> <span class="n">on_min_mesh</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"stop"</span><span class="p">,</span> <span class="s2">"search"</span><span class="p">):</span>
+      <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+          <span class="sa">f</span><span class="s1">'on_min_mesh must be "stop" or "search", not </span><span class="si">{</span><span class="n">on_min_mesh</span><span class="si">!r}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">on_min_mesh</span> <span class="o">=</span> <span class="n">on_min_mesh</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">mo_search</span> <span class="o">=</span> <span class="n">mo_search</span>
+    <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">constraint_strategy</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"PB"</span><span class="p">,</span> <span class="s2">"TWO_PHASE"</span><span class="p">):</span>
+      <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'constraint_strategy must be "PB" or "TWO_PHASE", '</span>
+                       <span class="sa">f</span><span class="s1">'not </span><span class="si">{</span><span class="n">constraint_strategy</span><span class="si">!r}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">constraint_strategy</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">constraint_strategy</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">poll_rich_direction</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nobj</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""`rich_direction`, or its default for a problem with `nobj` objectives."""</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rich_direction</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">rich_direction</span>
+    <span class="k">return</span> <span class="n">nobj</span> <span class="o">&gt;</span> <span class="mi">1</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">poll_direction_type</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nobj</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""`direction_type`, or its default for a problem with `nobj` objectives."""</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">direction_type</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">direction_type</span>
+    <span class="k">return</span> <span class="s2">"N+1"</span> <span class="k">if</span> <span class="n">nobj</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">"ORTHO_2N"</span></div>
 
 </pre></div>
 
@@ -648,7 +703,7 @@
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     <br/>
   </p>
 </div>

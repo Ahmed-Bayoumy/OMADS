@@ -133,7 +133,7 @@ def main(*args) -> Dict[str, Any]:  # noqa: C901
         poll=poll, options=options, param=param, state=state, stats=stats,
         active_barrier=active_barrier, iteration=iteration,
         log=log, post=post, bb_handle=bb_handle, out=out, hashtable=hashtable,
-        speculative=param.nobj > 1)
+        speculative=param.nobj > 1, ms=ms)
     # 3- Updates
     update(sampler=poll, state=state, active_barrier=active_barrier,
            stats=stats, options=options, hashtable=hashtable)
@@ -209,6 +209,8 @@ def main(*args) -> Dict[str, Any]:  # noqa: C901
       break
     iteration += 1
   bb_handle.shutdown_executor()
+  if ms is not None:
+    ms.shutdown()
   sys.stderr = _original_stderr
   toc = time.perf_counter()
   if poll.prob_params.is_pareto:
@@ -341,7 +343,8 @@ def main(*args) -> Dict[str, Any]:  # noqa: C901
                             ).coordinates,
                             # "pmax": poll.mesh.psize_max,
                             "msize": poll.mesh.get_delta_mesh_size().coordinates,
-                            "HV": hv if param.is_pareto else "NA"}
+                            "HV": hv if param.is_pareto else "NA",
+                            "multisource": ms.summary() if ms is not None else None}
 
   return output, poll
 

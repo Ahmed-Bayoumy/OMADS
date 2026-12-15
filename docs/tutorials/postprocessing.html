@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Results post-processing &#8212; OMADS 2610</title>
+    <title>Results post-processing &#8212; OMADS 2612.1</title>
   
   
   
@@ -32,8 +32,8 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.min.css" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2ebac5eb" />
   
@@ -43,12 +43,12 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=c14009a4"></script>
+    <script src="../_static/documentation_options.js?v=71ff3980"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=fd10adb8"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/postprocessing';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -58,7 +58,7 @@
     <link rel="prev" title="Blackbox evaluation" href="blackbox.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2610" />
+  <meta name="docsearch:version" content="2612.1" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -128,8 +128,8 @@
     
     
     
-    <img src="../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2610 - Home"/>
-    <img src="../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2610 - Home"/>
+    <img src="../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2612.1 - Home"/>
+    <img src="../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2612.1 - Home"/>
   
   
 </a></div>
@@ -409,6 +409,7 @@
 <li class="toctree-l1"><a class="reference internal" href="toy_problems.html">Toy problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="constrained.html">Constrained optimization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="multiobjective.html">Multi-objective optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multisource.html">Multisource optimization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="blackbox.html">Blackbox evaluation</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Results post-processing</a></li>
 </ul>
@@ -496,7 +497,7 @@ complete file layout.</p>
 pandas, prints its first rows and plots the best objective value against the number of
 evaluations:</p>
 <div class="literal-block-wrapper docutils container" id="id1">
-<div class="code-block-caption"><span class="caption-number">Listing 17 </span><span class="caption-text">postprocessing.py</span><a class="headerlink" href="#id1" title="Link to this code">#</a></div>
+<div class="code-block-caption"><span class="caption-number">Listing 18 </span><span class="caption-text">postprocessing.py</span><a class="headerlink" href="#id1" title="Link to this code">#</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""Save the evaluation history and plot the convergence."""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -616,8 +617,8 @@ the evaluated poll points and the incumbent:</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><code class="docutils literal notranslate"><span class="pre">save_coordinates</span></code> is supported by <code class="docutils literal notranslate"><span class="pre">poll.main</span></code>. With <code class="docutils literal notranslate"><span class="pre">mads.main</span></code> it raises an
-<code class="docutils literal notranslate"><span class="pre">IndexError</span></code> at the end of the run in this release.</p>
+<p><code class="docutils literal notranslate"><span class="pre">save_coordinates</span></code> works with <code class="docutils literal notranslate"><span class="pre">poll.main</span></code>, <code class="docutils literal notranslate"><span class="pre">mads.main</span></code> and <code class="docutils literal notranslate"><span class="pre">search.main</span></code>; each
+entry holds the points evaluated in one step and the frame centre they came from.</p>
 </div>
 </section>
 </section>
@@ -695,7 +696,7 @@ the evaluated poll points and the incumbent:</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     <br/>
   </p>
 </div>
