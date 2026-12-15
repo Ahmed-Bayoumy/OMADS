@@ -140,17 +140,19 @@ def _poll_cycle(poll: Dirs2n, options: Options, param: Parameters,  # noqa: C901
           parent_indices=parent_index_candidates, hashtable=hashtable,
           centers=parent_index_candidates, out=out)
   else:
-    if iteration == 1:
+    if not ms.initialized:
       ms.initialize_multisource_manager(
           sampler=poll, centers=parent_index_candidates, options=options,
           stats=stats, active_barrier=active_barrier, post=post,
           step_name=step_name, parent_indices=parent_index_candidates, out=out,
           hashtable=hashtable, log=log)
-    insertion_flag, post = ms.ms_serial_evaluation(
+    ms_evaluation = (ms.ms_parallel_evaluation if options.parallel_mode
+                     else ms.ms_serial_evaluation)
+    insertion_flag, post = ms_evaluation(
         sampler=poll, centers=parent_index_candidates, options=options,
         stats=stats, active_barrier=active_barrier, post=post,
         step_name='Poll', parent_indices=parent_index_candidates, out=out,
-        hashtable=hashtable)
+        hashtable=hashtable, full_success=full_success)
 
   # COMPLETED: Add a new logic to evaluate suceess criteria and update insertion flags accordingly
 

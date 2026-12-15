@@ -41,6 +41,13 @@ Every entry point returns a tuple whose first item is a results dictionary:
        cannot be compared across runs (see :doc:`configuration`).
    * - ``Secondary fmin``, ``Secondary hmin``
      - (``poll.main`` only) Objective and violation of the best infeasible point.
+   * - ``multisource``
+     - ``None`` unless the input has a ``multisource`` block. Otherwise a dictionary with
+       ``reference`` (its name), ``evaluations`` (runs per source), ``cost_reference_units``
+       (total cost in reference runs), ``backfill_cost_reference_units`` (cost of backfill
+       runs not charged to the budget), ``decisions`` (count of each verdict, see below),
+       ``edges`` (learned source pairs), ``calibration`` (``n_outcomes``, ``n_useful``,
+       ``miss_rate``, ``coverage_2sigma``) and, in parallel mode, ``parallel_utilization``.
 
 The second and third items are the poll (``Dirs2n``) and search (``EfficientExploration``)
 objects at the end of the run, for users who want to inspect the final mesh or sampler.
@@ -55,8 +62,9 @@ Files in ``post_dir``
    ├── <name>_run/
    │   ├── <name>_all.out             # save_results=True: one row per evaluation
    │   └── coords.json                # save_coordinates=True: evaluated points per step
-   └── <name>_ND/
-       └── <name>_Pareto.out          # multi-objective runs
+   ├── <name>_ND/
+   │   └── <name>_Pareto.out          # multi-objective runs
+   └── UARAF_decisions.csv            # multisource runs, in conf["save_dir"]
 
 ``OMADS.log``
 ^^^^^^^^^^^^^
@@ -132,3 +140,36 @@ Multi-objective files
 non-dominated feasible points (the best infeasible ones while no feasible point is known),
 one per objective vector, with the iteration, frame size and step they were evaluated
 with. It is rewritten at every iteration; see :doc:`../tutorials/multiobjective`.
+
+``UARAF_decisions.csv``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Written in ``multisource["conf"]["save_dir"]`` at the end of every step of a multisource
+run, with one row per trial point:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Column
+     - Content
+   * - ``eval_no``
+     - Evaluation counter when the reference evaluated the point (empty if it did not).
+   * - ``verdict``
+     - ``warmup`` (evaluated by every source during the warm-up), ``reference`` (the
+       reference was selected directly), ``verify`` (sent to the reference after a cheaper
+       evaluation), ``reject`` (discarded without a reference run), ``audit`` (rejected,
+       then evaluated by the reference on an idle worker in parallel mode),
+       ``source_failed`` (the cheaper source failed, so the reference was run) or
+       ``budget`` (not evaluated because the budget ran out).
+   * - ``source``
+     - Source selected by UARAF for the decision.
+   * - ``u``
+     - Estimated probability that the point improves the search.
+   * - ``guards``
+     - Safety guards that prevented a rejection, separated by ``;``.
+   * - ``useful``
+     - For points evaluated by the reference after a decision: whether the reference value
+       was useful.
+   * - ``x``
+     - The design variables.

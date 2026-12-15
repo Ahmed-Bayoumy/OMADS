@@ -144,13 +144,14 @@ def main(*args) -> Dict[str, Any]:  # noqa: C901
     search_cycle(
         search=search, options=options, param=param, state=state, stats=stats,
         active_barrier=active_barrier, iteration=iteration, log=log, post=post,
-        bb_handle=bb_handle, hashtable=hashtable, out=out, model_search=True)
+        bb_handle=bb_handle, hashtable=hashtable, out=out, model_search=True,
+        ms=ms)
     if state.last_success == SUCCESS_TYPES.US:
       search_cycle(
           search=search, options=options, param=param, state=state,
           stats=stats, active_barrier=active_barrier, iteration=iteration,
           log=log, post=post, search_vns=search_vn, bb_handle=bb_handle,
-          hashtable=hashtable, out=out)
+          hashtable=hashtable, out=out, ms=ms)
     # 3- Updates
     update(sampler=search, state=state, active_barrier=active_barrier,
            stats=stats, options=options, hashtable=hashtable)
@@ -236,6 +237,8 @@ def main(*args) -> Dict[str, Any]:  # noqa: C901
       break
     iteration += 1
   bb_handle.shutdown_executor()
+  if ms is not None:
+    ms.shutdown()
   sys.stderr = _original_stderr
   if search.prob_params.is_pareto and isinstance(
           active_barrier, AdaptiveBarrier):
@@ -355,7 +358,8 @@ def main(*args) -> Dict[str, Any]:  # noqa: C901
                             ).coordinates,
                             # "pmax": poll.mesh.psize_max,
                             "msize": search.mesh.get_delta_mesh_size().coordinates,
-                            "HV": hv if param.is_pareto else "NA"}
+                            "HV": hv if param.is_pareto else "NA",
+                            "multisource": ms.summary() if ms is not None else None}
 
   return output, search
 

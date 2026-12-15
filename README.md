@@ -15,7 +15,7 @@ Documentation, tutorials and algorithms: [ahmed-bayoumy.github.io/OMADS](https:/
 
 ---
 
-**Version 2610**
+**Version 2612.1**
 
 ---
 
@@ -75,6 +75,7 @@ OMADS budget and at 10⁷ × n. Details in the
 - A cheap speculative step plus a constraint-aware quadratic model search at every iteration
 - An `ACTIVE` sampling search (BiTPE density-ratio sampling with Halton, LHS, simulated annealing and particle swarm fallbacks)
 - Multi-objective Pareto studies in the spirit of DMulti-MADS, with model searches that move towards points dominating the frame centre, extend the front from its extremes and fill its largest gaps (`mo_search`), and an exact hypervolume indicator
+- Multisource optimization: several codes of different cost and fidelity in one run, with [UARAF](https://github.com/Ahmed-Bayoumy/UARAF) deciding which trial points need a reference evaluation (`multisource` block, serial or parallel)
 - Cache, opportunistic evaluation, parallel evaluation, CSV logs and reproducible seeds
 
 ## Installation
@@ -203,7 +204,7 @@ If you use this code, please cite it as follows.
   year      = {2022},
   publisher = {GitHub},
   version   = {2612.1},
-  doi       = {https://doi.org/10.5281/zenodo.23407606},
+  doi       = {10.5281/zenodo.23407606},
   url       = {https://github.com/Ahmed-Bayoumy/OMADS}
 }
 ```

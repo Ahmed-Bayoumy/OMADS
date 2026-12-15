@@ -10,6 +10,7 @@ An OMADS run is described by one dictionary (or JSON file) with up to four secti
        "param":     {...},   # the problem: variables, bounds   (required)
        "options":   {...},   # algorithmic and run options      (required)
        "search":    {...},   # the search step                  (required by mads and search)
+       "multisource": {...}, # several sources of the same outputs (optional, needs UARAF)
    }
 
 Keys are passed straight to the constructors of :class:`~OMADS._evaluator._evaluator.Evaluator`,
@@ -382,6 +383,89 @@ Multi-objective and barrier
    ``"ACTIVE"`` is the best general-purpose choice. On strongly multimodal problems a
    space-filling ``"LH"`` search with a few dozen samples often finds a better basin; see the
    Eggholder example in :doc:`../tutorials/toy_problems`.
+
+.. _config-multisource:
+
+``multisource``
+---------------
+
+Optional. With this block, OMADS evaluates trial points through several sources managed by
+UARAF; see :doc:`../tutorials/multisource`. It has two entries:
+
+.. code-block:: python
+
+   "multisource": {
+       "sources": {"high": {"blackbox": high}, "low": {"blackbox": low}},
+       "conf": {"reference": "high", "costs": {"high": 1.0, "low": 0.05}},
+   }
+
+``sources`` maps each source name to an ``evaluator`` dictionary (same keys as the
+``evaluator`` section). At least two sources are required, and each must return the same
+objectives and constraints as the main evaluator. ``conf`` accepts the keys below; an
+unknown key raises a ``ValueError``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 18 60
+   :class: omads-ref
+
+   * - Key
+     - Default
+     - Description
+   * - ``reference``
+     - highest level
+     - Name of the reference source, whose values enter the cache and the barrier.
+   * - ``levels``
+     - order of ``sources``
+     - Fidelity level of every source (higher is more accurate). If given, it must name every
+       source exactly once.
+   * - ``costs``
+     - ``1.0`` each
+     - Cost of one evaluation of every source, in any unit. Only ratios to the reference
+       matter. If given, it must name every source exactly once.
+   * - ``descriptions``
+     - ``{}``
+     - Optional text description of each source.
+   * - ``n_warmup``
+     - :math:`2(n+1)`
+     - Reference points evaluated by every source before UARAF starts deciding.
+   * - ``budget_mode``
+     - ``"cost"``
+     - ``"cost"``: ``options["budget"]`` counts every evaluation at its cost relative to the
+       reference. ``"reference"``: only reference runs are counted.
+   * - ``start_from_reference``
+     - ``True``
+     - Pair the evaluated starting point with runs of every other source.
+   * - ``companions``
+     - ``True``
+     - Let UARAF run cheap companion sources at reference-evaluated points to add paired
+       data. ``False`` disables them.
+   * - ``save_dir``
+     - ``None``
+     - Folder for the decision log ``UARAF_decisions.csv``. ``None`` writes no log.
+   * - ``backfill``
+     - ``True``
+     - Parallel mode: fill idle workers with paired-data runs expected to finish before the
+       last reference run of the step.
+   * - ``backfill_charges_budget``
+     - ``False``
+     - Parallel mode: charge paired-data backfill runs to the budget.
+   * - ``audit_backfill``
+     - ``True``
+     - Parallel mode: fill idle workers with reference audits of rejected points.
+   * - ``backfill_slack``
+     - ``0.25``
+     - Parallel mode: an audit may extend the step by at most this many expected reference
+       runtimes (``0``: never extend the step).
+   * - ``uaraf``
+     - ``{}``
+     - Options passed to ``UARAFOptions``, for example ``{"u_min": 0.05}``.
+   * - ``u_min``, ``relevance``, ``confidence``, ``acceleration``, ``n_samples``,
+       ``max_hops``, ``members``, ``retrain_every``, ``seed``
+     - see UARAF
+     - Shortcuts for the UARAF options of the same name (an entry in ``uaraf`` takes
+       precedence). ``u_min`` (default ``0.05``) is the probability of usefulness below
+       which a point is rejected without a reference run.
 
 Complete example
 ----------------
