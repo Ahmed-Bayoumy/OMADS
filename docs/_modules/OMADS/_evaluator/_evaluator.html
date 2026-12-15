@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OMADS._evaluator._evaluator &#8212; OMADS 2610</title>
+    <title>OMADS._evaluator._evaluator &#8212; OMADS 2612.1</title>
   
   
   
@@ -31,8 +31,8 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/proof.css" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.min.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2ebac5eb" />
   
@@ -42,12 +42,12 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=c14009a4"></script>
+    <script src="../../../_static/documentation_options.js?v=71ff3980"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/OMADS/_evaluator/_evaluator';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -55,7 +55,7 @@
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2610" />
+  <meta name="docsearch:version" content="2612.1" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -125,8 +125,8 @@
     
     
     
-    <img src="../../../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2610 - Home"/>
-    <img src="../../../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2610 - Home"/>
+    <img src="../../../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2612.1 - Home"/>
+    <img src="../../../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2612.1 - Home"/>
   
   
 </a></div>
@@ -462,16 +462,16 @@
 <span class="sd">#  email: ahmed.bayoumy@mail.mcgill.ca                                                #</span>
 <span class="sd">#                                                                                     #</span>
 <span class="sd">#  This program is free software: you can redistribute it and/or modify it under the  #</span>
-<span class="sd">#  terms of the GNU General Public License as published by the Free Software   #</span>
+<span class="sd">#  terms of the GNU General Public License as published by the Free Software          #</span>
 <span class="sd">#  Foundation, either version 3 of the License, or (at your option) any later         #</span>
 <span class="sd">#  version.                                                                           #</span>
 <span class="sd">#                                                                                     #</span>
 <span class="sd">#  This program is distributed in the hope that it will be useful, but WITHOUT ANY    #</span>
 <span class="sd">#  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A    #</span>
-<span class="sd">#  PARTICULAR PURPOSE.  See the GNU General Public License for more details.   #</span>
+<span class="sd">#  PARTICULAR PURPOSE.  See the GNU General Public License for more details.          #</span>
 <span class="sd">#                                                                                     #</span>
-<span class="sd">#  You should have received a copy of the GNU General Public License along     #</span>
-<span class="sd">#  with this program. If not, see &lt;https://www.gnu.org/licenses/&gt;.     #</span>
+<span class="sd">#  You should have received a copy of the GNU General Public License along            #</span>
+<span class="sd">#  with this program. If not, see &lt;https://www.gnu.org/licenses/&gt;.                    #</span>
 <span class="sd">#                                                                                     #</span>
 <span class="sd">#  You can find information on OMADS at                                               #</span>
 <span class="sd">#  https://github.com/Ahmed-Bayoumy/OMADS                                             #</span>
@@ -487,7 +487,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">paramiko</span>
 
@@ -496,7 +496,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._post._postprocess</span><span class="w"> </span><span class="kn">import</span> <span class="n">PostMADS</span><span class="p">,</span> <span class="n">Output</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._setup._options</span><span class="w"> </span><span class="kn">import</span> <span class="n">Options</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._include</span><span class="w"> </span><span class="kn">import</span> <span class="n">CandidatePoint</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.._include</span><span class="w"> </span><span class="kn">import</span> <span class="n">DType</span><span class="p">,</span> <span class="n">DESIGN_STATUS</span><span class="p">,</span> <span class="n">PassException</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._include</span><span class="w"> </span><span class="kn">import</span> <span class="n">DType</span><span class="p">,</span> <span class="n">DESIGN_STATUS</span><span class="p">,</span> <span class="n">PassException</span><span class="p">,</span> <span class="n">StopEvaluation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._templates._optimizer</span><span class="w"> </span><span class="kn">import</span> <span class="n">GenericSamplerBase</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._include</span><span class="w"> </span><span class="kn">import</span> <span class="n">AdaptiveBarrier</span>
 
@@ -525,6 +525,9 @@
 <span class="sd">    Tutorials-&gt;Blackbox evaluation-&gt;User parameters</span>
 <span class="sd">    :param _dtype: The precision delegator of the numpy library</span>
 <span class="sd">    :param timeout: The time out of the evaluation process</span>
+<span class="sd">    :param nobj: Number of objectives, the length of the (infinite)</span>
+<span class="sd">    objective vector given to a failed evaluation; set from the problem</span>
+<span class="sd">    parameters</span>
 <span class="sd">  """</span>
 
   <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
@@ -532,8 +535,9 @@
           <span class="n">path</span><span class="o">=</span><span class="s2">"..</span><span class="se">\\</span><span class="s2">tests</span><span class="se">\\</span><span class="s2">Rosen"</span><span class="p">,</span> <span class="nb">input</span><span class="o">=</span><span class="s2">"input.inp"</span><span class="p">,</span> <span class="n">output</span><span class="o">=</span><span class="s2">"output.out"</span><span class="p">,</span>
           <span class="n">constants</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bb_eval</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">_dtype</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">1000000</span><span class="p">,</span>
           <span class="n">local_exec_jobs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">candidates</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">directions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mesh</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-          <span class="n">incumbent</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+          <span class="n">incumbent</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">nobj</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">blackbox</span> <span class="o">=</span> <span class="n">blackbox</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">nobj</span> <span class="o">=</span> <span class="n">nobj</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">command_options</span> <span class="o">=</span> <span class="n">command_options</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">internal</span> <span class="o">=</span> <span class="n">internal</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="n">path</span>
@@ -568,7 +572,11 @@
           <span class="bp">self</span><span class="p">,</span> <span class="n">sampler</span><span class="p">:</span> <span class="n">GenericSamplerBase</span><span class="p">,</span> <span class="n">centers</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
           <span class="n">options</span><span class="p">:</span> <span class="n">Options</span><span class="p">,</span> <span class="n">stats</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">active_barrier</span><span class="p">:</span> <span class="n">AdaptiveBarrier</span><span class="p">,</span>
           <span class="n">post</span><span class="p">:</span> <span class="n">PostMADS</span><span class="p">,</span> <span class="n">step_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">parent_indices</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
-          <span class="n">out</span><span class="p">:</span> <span class="n">Output</span><span class="p">,</span> <span class="n">hashtable</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">internal</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+          <span class="n">out</span><span class="p">:</span> <span class="n">Output</span><span class="p">,</span> <span class="n">hashtable</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">internal</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+          <span class="n">full_success</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Callable</span><span class="p">[[</span><span class="n">CandidatePoint</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+    <span class="c1"># `full_success(candidate, insertion_flag)` is the step's own success</span>
+    <span class="c1"># rule, which the opportunistic strategy stops on; without it, the</span>
+    <span class="c1"># strategy stops on a point better than its center in every objective.</span>
 
     <span class="bp">self</span><span class="o">.</span><span class="n">candidates</span> <span class="o">=</span> <span class="n">sampler</span><span class="o">.</span><span class="n">_candidate_points_set</span>
     <span class="n">insertion_flag</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">sampler</span><span class="o">.</span><span class="n">_candidate_points_set</span><span class="p">)</span>
@@ -597,6 +605,8 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">candidates</span><span class="p">[</span><span class="n">index</span><span class="p">],</span>
             <span class="n">sampler</span><span class="o">.</span><span class="n">mesh</span><span class="p">)</span>
         <span class="n">stats</span><span class="o">.</span><span class="n">neval_bb_infeasible</span> <span class="o">+=</span> <span class="mi">1</span>
+      <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">candidates</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">DESIGN_STATUS</span><span class="o">.</span><span class="n">ERROR</span><span class="p">:</span>
+        <span class="n">active_barrier</span><span class="o">.</span><span class="n">add_failed</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">candidates</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">sampler</span><span class="o">.</span><span class="n">mesh</span><span class="p">)</span>
 
       <span class="n">active_barrier</span><span class="o">.</span><span class="n">parent_indexes</span><span class="p">[</span><span class="n">active_barrier</span><span class="o">.</span><span class="n">last_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">parent_indices</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
 
@@ -611,24 +621,27 @@
 
       <span class="n">post</span><span class="o">.</span><span class="n">psize</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sampler</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">get_delta_frame_size</span><span class="p">()</span><span class="o">.</span><span class="n">coordinates</span><span class="p">)</span>
       <span class="n">post</span><span class="o">.</span><span class="n">x_incumbent</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">active_barrier</span><span class="o">.</span><span class="n">elements</span><span class="p">[</span><span class="n">centers</span><span class="p">[</span><span class="n">index</span><span class="p">]])</span>
+      <span class="c1"># One results row per evaluated point, including the one that stops</span>
+      <span class="c1"># the loop below.</span>
+      <span class="n">post</span><span class="o">.</span><span class="n">poll_dirs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sampler</span><span class="o">.</span><span class="n">_candidate_points_set</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
 
-      <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">opportunistic</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">candidates</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">incumbent</span><span class="p">:</span>
+      <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">opportunistic</span> <span class="ow">and</span> <span class="p">(</span>
+              <span class="bp">self</span><span class="o">.</span><span class="n">candidates</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">incumbent</span> <span class="k">if</span> <span class="n">full_success</span> <span class="ow">is</span> <span class="kc">None</span>
+              <span class="k">else</span> <span class="n">full_success</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">candidates</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">insertion_flag</span><span class="p">[</span><span class="n">index</span><span class="p">])):</span>
         <span class="n">stats</span><span class="o">.</span><span class="n">nopportunistic_triggers</span> <span class="o">+=</span> <span class="mi">1</span>
         <span class="k">break</span>
       <span class="k">if</span> <span class="n">stats</span><span class="o">.</span><span class="n">neval_bb</span> <span class="o">==</span> <span class="n">options</span><span class="o">.</span><span class="n">budget</span><span class="p">:</span>
         <span class="k">break</span>
 
-    <span class="c1"># COMPLETED: Output results here</span>
-      <span class="n">post</span><span class="o">.</span><span class="n">iter</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sampler</span><span class="o">.</span><span class="n">_iter</span><span class="p">)</span>
-      <span class="n">post</span><span class="o">.</span><span class="n">poll_dirs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sampler</span><span class="o">.</span><span class="n">_candidate_points_set</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
     <span class="n">sampler</span><span class="o">.</span><span class="n">_candidate_points_set</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">candidates</span>
     <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">save_coordinates</span><span class="p">:</span>
       <span class="n">post</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sampler</span><span class="o">.</span><span class="n">_candidate_points_set</span><span class="p">)</span>
+      <span class="n">post</span><span class="o">.</span><span class="n">coords_centers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+          <span class="n">active_barrier</span><span class="o">.</span><span class="n">elements</span><span class="p">[</span><span class="n">centers</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="k">if</span> <span class="n">centers</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">sampler</span><span class="o">.</span><span class="n">prob_params</span><span class="o">.</span><span class="n">is_pareto</span><span class="p">:</span>
-      <span class="n">post</span><span class="o">.</span><span class="n">output_nd_results</span><span class="p">(</span><span class="n">out</span><span class="o">=</span><span class="n">out</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-      <span class="n">post</span><span class="o">.</span><span class="n">output_results</span><span class="p">(</span><span class="n">out</span><span class="o">=</span><span class="n">out</span><span class="p">,</span> <span class="n">all_res</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="c1"># Append the new evaluations to the results file (multiobjective runs</span>
+    <span class="c1"># too: the solvers write the Pareto file separately).</span>
+    <span class="n">post</span><span class="o">.</span><span class="n">output_results</span><span class="p">(</span><span class="n">out</span><span class="o">=</span><span class="n">out</span><span class="p">,</span> <span class="n">all_res</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">insertion_flag</span><span class="p">,</span> <span class="n">post</span>
 
@@ -705,7 +718,9 @@
           <span class="bp">self</span><span class="p">,</span> <span class="n">sampler</span><span class="p">:</span> <span class="n">GenericSamplerBase</span><span class="p">,</span> <span class="n">centers</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
           <span class="n">options</span><span class="p">:</span> <span class="n">Options</span><span class="p">,</span> <span class="n">stats</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">active_barrier</span><span class="p">:</span> <span class="n">AdaptiveBarrier</span><span class="p">,</span>
           <span class="n">post</span><span class="p">:</span> <span class="n">PostMADS</span><span class="p">,</span> <span class="n">step_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">parent_indices</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
-          <span class="n">out</span><span class="p">:</span> <span class="n">Output</span><span class="p">,</span> <span class="n">hashtable</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+          <span class="n">out</span><span class="p">:</span> <span class="n">Output</span><span class="p">,</span> <span class="n">hashtable</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+          <span class="n">full_success</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Callable</span><span class="p">[[</span><span class="n">CandidatePoint</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+    <span class="c1"># See run_callable_serial_local for `full_success`.</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">candidates</span> <span class="o">=</span> <span class="n">sampler</span><span class="o">.</span><span class="n">candidate_points_set</span>
     <span class="n">insertion_flag</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">insertion_flag</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">sampler</span><span class="o">.</span><span class="n">_candidate_points_set</span><span class="p">)</span>
@@ -715,8 +730,11 @@
     <span class="n">future_to_index</span> <span class="o">=</span> <span class="p">{</span>
         <span class="n">executor</span><span class="o">.</span><span class="n">submit</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">evaluate_blackbox_parallel</span><span class="p">,</span> <span class="n">point</span><span class="p">):</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">point</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">point</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">candidates</span><span class="p">)}</span>
-    <span class="n">completed_result</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">for</span> <span class="n">future</span> <span class="ow">in</span> <span class="n">concurrent</span><span class="o">.</span><span class="n">futures</span><span class="o">.</span><span class="n">as_completed</span><span class="p">(</span><span class="n">future_to_index</span><span class="p">):</span>
+    <span class="n">recorded</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">record</span><span class="p">(</span><span class="n">future</span><span class="p">,</span> <span class="n">check_stop</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">      </span><span class="sd">"""Record one finished evaluation; True when the loop must stop."""</span>
+      <span class="n">recorded</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">future</span><span class="p">)</span>
       <span class="n">toc</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
       <span class="n">index</span><span class="p">,</span> <span class="n">point</span> <span class="o">=</span> <span class="n">future_to_index</span><span class="p">[</span><span class="n">future</span><span class="p">]</span>
       <span class="n">stats</span><span class="o">.</span><span class="n">neval_bb</span> <span class="o">+=</span> <span class="mi">1</span>
@@ -737,6 +755,9 @@
             <span class="n">sampler</span><span class="o">.</span><span class="n">candidate_points_set</span><span class="p">[</span><span class="n">index</span><span class="p">],</span>
             <span class="n">sampler</span><span class="o">.</span><span class="n">mesh</span><span class="p">)</span>
         <span class="n">stats</span><span class="o">.</span><span class="n">neval_bb_infeasible</span> <span class="o">+=</span> <span class="mi">1</span>
+      <span class="k">elif</span> <span class="n">sampler</span><span class="o">.</span><span class="n">candidate_points_set</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">DESIGN_STATUS</span><span class="o">.</span><span class="n">ERROR</span><span class="p">:</span>
+        <span class="n">active_barrier</span><span class="o">.</span><span class="n">add_failed</span><span class="p">(</span>
+            <span class="n">sampler</span><span class="o">.</span><span class="n">candidate_points_set</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">sampler</span><span class="o">.</span><span class="n">mesh</span><span class="p">)</span>
 
       <span class="n">active_barrier</span><span class="o">.</span><span class="n">parent_indexes</span><span class="p">[</span><span class="n">active_barrier</span><span class="o">.</span><span class="n">last_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">parent_indices</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
       <span class="n">post</span><span class="o">.</span><span class="n">x_incumbent</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">active_barrier</span><span class="o">.</span><span class="n">elements</span><span class="p">[</span><span class="n">centers</span><span class="p">[</span><span class="n">index</span><span class="p">]])</span>
@@ -749,25 +770,35 @@
         <span class="n">post</span><span class="o">.</span><span class="n">step_name</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">post</span><span class="o">.</span><span class="n">step_name</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">step_name</span><span class="p">)</span>
       <span class="n">post</span><span class="o">.</span><span class="n">psize</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sampler</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">get_delta_frame_size</span><span class="p">()</span><span class="o">.</span><span class="n">coordinates</span><span class="p">)</span>
-      <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">opportunistic</span> <span class="ow">and</span> <span class="n">sampler</span><span class="o">.</span><span class="n">candidate_points_set</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">incumbent</span><span class="p">:</span>
+      <span class="n">post</span><span class="o">.</span><span class="n">poll_dirs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sampler</span><span class="o">.</span><span class="n">candidate_points_set</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+      <span class="k">if</span> <span class="ow">not</span> <span class="n">check_stop</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+      <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">opportunistic</span> <span class="ow">and</span> <span class="p">(</span>
+              <span class="n">sampler</span><span class="o">.</span><span class="n">candidate_points_set</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">incumbent</span>
+              <span class="k">if</span> <span class="n">full_success</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">full_success</span><span class="p">(</span>
+                  <span class="n">sampler</span><span class="o">.</span><span class="n">candidate_points_set</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">insertion_flag</span><span class="p">[</span><span class="n">index</span><span class="p">])):</span>
         <span class="n">stats</span><span class="o">.</span><span class="n">nopportunistic_triggers</span> <span class="o">+=</span> <span class="mi">1</span>
-        <span class="n">completed_result</span> <span class="o">=</span> <span class="n">future</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>
+        <span class="k">return</span> <span class="kc">True</span>
+      <span class="k">return</span> <span class="n">stats</span><span class="o">.</span><span class="n">neval_bb</span> <span class="o">&gt;=</span> <span class="n">options</span><span class="o">.</span><span class="n">budget</span>
+
+    <span class="k">for</span> <span class="n">future</span> <span class="ow">in</span> <span class="n">concurrent</span><span class="o">.</span><span class="n">futures</span><span class="o">.</span><span class="n">as_completed</span><span class="p">(</span><span class="n">future_to_index</span><span class="p">):</span>
+      <span class="k">if</span> <span class="n">record</span><span class="p">(</span><span class="n">future</span><span class="p">):</span>
+        <span class="c1"># Cancel the evaluations not started yet; those already running are</span>
+        <span class="c1"># paid for, so wait for them and record them too.</span>
+        <span class="n">running</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">future_to_index</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">f</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span>
+                   <span class="ow">and</span> <span class="n">f</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">recorded</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">concurrent</span><span class="o">.</span><span class="n">futures</span><span class="o">.</span><span class="n">as_completed</span><span class="p">(</span><span class="n">running</span><span class="p">):</span>
+          <span class="n">record</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">check_stop</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="k">break</span>
-      <span class="k">if</span> <span class="n">stats</span><span class="o">.</span><span class="n">neval_bb</span> <span class="o">==</span> <span class="n">options</span><span class="o">.</span><span class="n">budget</span><span class="p">:</span>
-        <span class="n">completed_result</span> <span class="o">=</span> <span class="n">future</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>
-        <span class="k">break</span>
-    <span class="k">if</span> <span class="p">(</span><span class="n">completed_result</span><span class="p">):</span>
-      <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">future_to_index</span><span class="p">:</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">f</span><span class="o">.</span><span class="n">done</span><span class="p">():</span>
-          <span class="n">f</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span>
 
     <span class="k">if</span> <span class="n">options</span><span class="o">.</span><span class="n">save_coordinates</span><span class="p">:</span>
       <span class="n">post</span><span class="o">.</span><span class="n">coords</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sampler</span><span class="o">.</span><span class="n">candidate_points_set</span><span class="p">)</span>
+      <span class="n">post</span><span class="o">.</span><span class="n">coords_centers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+          <span class="n">active_barrier</span><span class="o">.</span><span class="n">elements</span><span class="p">[</span><span class="n">centers</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="k">if</span> <span class="n">centers</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">sampler</span><span class="o">.</span><span class="n">prob_params</span><span class="o">.</span><span class="n">is_pareto</span><span class="p">:</span>
-      <span class="n">post</span><span class="o">.</span><span class="n">output_nd_results</span><span class="p">(</span><span class="n">out</span><span class="o">=</span><span class="n">out</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-      <span class="n">post</span><span class="o">.</span><span class="n">output_results</span><span class="p">(</span><span class="n">out</span><span class="o">=</span><span class="n">out</span><span class="p">,</span> <span class="n">all_res</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="c1"># Append the new evaluations to the results file (multiobjective runs</span>
+    <span class="c1"># too: the solvers write the Pareto file separately).</span>
+    <span class="n">post</span><span class="o">.</span><span class="n">output_results</span><span class="p">(</span><span class="n">out</span><span class="o">=</span><span class="n">out</span><span class="p">,</span> <span class="n">all_res</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">insertion_flag</span><span class="p">,</span> <span class="n">post</span>
 
@@ -850,45 +881,59 @@
 
 
   <span class="k">def</span><span class="w"> </span><span class="nf">_evaluate_callable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Evaluate a callable blackbox function."""</span>
-    <span class="n">evalerr</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="w">    </span><span class="sd">"""Evaluate a callable blackbox function.</span>
+
+<span class="sd">    An exception raised by the callable is a failed evaluation, as a nonzero</span>
+<span class="sd">    exit code is for an executable: the point gets infinite outputs and the</span>
+<span class="sd">    ERROR status. ``StopEvaluation`` (and ``KeyboardInterrupt``) still stop</span>
+<span class="sd">    the run, and a callable with the wrong signature is an input error.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Determine expected number of args</span>
+    <span class="n">sig</span> <span class="o">=</span> <span class="n">signature</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">blackbox</span><span class="p">)</span>
+    <span class="n">npar</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">sig</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">sig</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+        <span class="s2">"("</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+        <span class="s2">")"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+        <span class="s2">" "</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">','</span><span class="p">)</span>
+
+    <span class="c1"># Check if constants are used</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">constants</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+      <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_valid_callable_signature</span><span class="p">(</span><span class="n">npar</span><span class="p">,</span> <span class="n">inputs</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">IOError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Callable </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">blackbox</span><span class="si">}</span><span class="s2"> requires </span><span class="si">{</span><span class="n">npar</span><span class="si">}</span><span class="s2"> args, "</span>
+            <span class="s2">"but only one input can be provided. "</span>
+            <span class="s2">"Use the constants list for additional parameters."</span><span class="p">)</span>
+      <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">values</span><span class="p">,)</span>
+    <span class="k">else</span><span class="p">:</span>
+      <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_valid_callable_with_constants</span><span class="p">(</span><span class="n">npar</span><span class="p">,</span> <span class="n">inputs</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">IOError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Callable </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">blackbox</span><span class="si">}</span><span class="s2"> requires </span><span class="si">{</span><span class="n">npar</span><span class="si">}</span><span class="s2"> args, "</span>
+            <span class="s2">"but only two inputs can be provided with constants."</span><span class="p">)</span>
+      <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">constants</span><span class="p">)</span>
+
     <span class="k">try</span><span class="p">:</span>
-      <span class="c1"># Determine expected number of args</span>
-      <span class="n">sig</span> <span class="o">=</span> <span class="n">signature</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">blackbox</span><span class="p">)</span>
-      <span class="n">npar</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">sig</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span>
-      <span class="n">inputs</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">sig</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
-          <span class="s2">"("</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
-          <span class="s2">")"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
-          <span class="s2">" "</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">','</span><span class="p">)</span>
-
-      <span class="c1"># Check if constants are used</span>
-      <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">constants</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_valid_callable_signature</span><span class="p">(</span><span class="n">npar</span><span class="p">,</span> <span class="n">inputs</span><span class="p">):</span>
-          <span class="k">raise</span> <span class="ne">IOError</span><span class="p">(</span>
-              <span class="sa">f</span><span class="s2">"Callable </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">blackbox</span><span class="si">}</span><span class="s2"> requires </span><span class="si">{</span><span class="n">npar</span><span class="si">}</span><span class="s2"> args, "</span>
-              <span class="s2">"but only one input can be provided. "</span>
-              <span class="s2">"Use the constants list for additional parameters."</span><span class="p">)</span>
-        <span class="n">f_eval</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">blackbox</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
-      <span class="k">else</span><span class="p">:</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_valid_callable_with_constants</span><span class="p">(</span><span class="n">npar</span><span class="p">,</span> <span class="n">inputs</span><span class="p">):</span>
-          <span class="k">raise</span> <span class="ne">IOError</span><span class="p">(</span>
-              <span class="sa">f</span><span class="s2">"Callable </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">blackbox</span><span class="si">}</span><span class="s2"> requires </span><span class="si">{</span><span class="n">npar</span><span class="si">}</span><span class="s2"> args, "</span>
-              <span class="s2">"but only two inputs can be provided with constants."</span><span class="p">)</span>
-        <span class="n">f_eval</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">blackbox</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">constants</span><span class="p">)</span>
-
-      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_evaluation_result</span><span class="p">(</span><span class="n">f_eval</span><span class="p">),</span> <span class="n">evalerr</span>
-
-    <span class="k">except</span> <span class="n">PassException</span><span class="p">:</span>
-      <span class="n">evalerr</span> <span class="o">=</span> <span class="kc">True</span>
+      <span class="n">f_eval</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">blackbox</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">StopEvaluation</span><span class="p">:</span>
+      <span class="k">raise</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>  <span class="c1"># pylint: disable=broad-except</span>
       <span class="n">logging</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
-          <span class="s2">"Callable </span><span class="si">%s</span><span class="s2"> evaluation failed at poll point </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">blackbox</span><span class="p">,</span>
-          <span class="n">values</span><span class="p">)</span>
-      <span class="k">return</span> <span class="p">[[</span><span class="n">inf</span><span class="p">],</span> <span class="p">[</span><span class="n">inf</span><span class="p">]],</span> <span class="n">evalerr</span>
+          <span class="s2">"Callable </span><span class="si">%s</span><span class="s2"> evaluation failed at poll point </span><span class="si">%s</span><span class="s2">: </span><span class="si">%r</span><span class="s2">"</span><span class="p">,</span>
+          <span class="bp">self</span><span class="o">.</span><span class="n">blackbox</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_failed_output</span><span class="p">(),</span> <span class="kc">True</span>
+
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_evaluation_result</span><span class="p">(</span><span class="n">f_eval</span><span class="p">),</span> <span class="kc">False</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">_failed_output</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Outputs of a failed evaluation: every objective and the constraint</span>
+<span class="sd">    violation infinite."""</span>
+    <span class="k">return</span> <span class="p">[[</span><span class="n">inf</span><span class="p">]</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"nobj"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span> <span class="mi">1</span><span class="p">),</span> <span class="p">[</span><span class="n">inf</span><span class="p">]]</span>
 
   <span class="k">def</span><span class="w"> </span><span class="nf">_evaluate_executable</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Evaluate an external executable."""</span>
     <span class="n">evalerr</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">timouterr</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="c1"># The executable reads this point from the input file.</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">write_input</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
     <span class="n">pwd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">()</span>
     <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
 
@@ -915,9 +960,10 @@
     <span class="k">finally</span><span class="p">:</span>
       <span class="n">os</span><span class="o">.</span><span class="n">chdir</span><span class="p">(</span><span class="n">pwd</span><span class="p">)</span>
 
-    <span class="c1"># Read output</span>
+    <span class="c1"># Read output (a failure or a timeout is an evaluation error, with the</span>
+    <span class="c1"># same [[f], [c]] shape as a failed callable)</span>
     <span class="k">if</span> <span class="n">evalerr</span> <span class="ow">or</span> <span class="n">timouterr</span><span class="p">:</span>
-      <span class="k">return</span> <span class="p">[</span><span class="n">inf</span><span class="p">,</span> <span class="p">[</span><span class="n">inf</span><span class="p">]],</span> <span class="n">evalerr</span>
+      <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_failed_output</span><span class="p">(),</span> <span class="kc">True</span>
 
     <span class="n">output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">read_output</span><span class="p">()</span>
     <span class="k">return</span> <span class="p">[</span><span class="n">output</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">output</span><span class="p">[</span><span class="mi">1</span><span class="p">:]],</span> <span class="n">evalerr</span>
@@ -1039,7 +1085,7 @@
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     <br/>
   </p>
 </div>

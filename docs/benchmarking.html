@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Benchmarking &#8212; OMADS 2610</title>
+    <title>Benchmarking &#8212; OMADS 2612.1</title>
   
   
   
@@ -32,8 +32,8 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/proof.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.min.css" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2ebac5eb" />
   
@@ -43,12 +43,12 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="_static/documentation_options.js?v=c14009a4"></script>
+    <script src="_static/documentation_options.js?v=71ff3980"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=fd10adb8"></script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script src="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.js"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'benchmarking';</script>
@@ -59,7 +59,7 @@
     <link rel="prev" title="Background" href="background.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2610" />
+  <meta name="docsearch:version" content="2612.1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -129,8 +129,8 @@
     
     
     
-    <img src="_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2610 - Home"/>
-    <img src="_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2610 - Home"/>
+    <img src="_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2612.1 - Home"/>
+    <img src="_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2612.1 - Home"/>
   
   
 </a></div>
@@ -518,12 +518,12 @@ swing too much with the random direction stream).</p>
 <td><p>2000</p></td>
 <td><p>mads ≤ 0.0989</p></td>
 </tr>
-<tr class="row-even"><td><p>Rosenbrock (ORTHO N+1)</p></td>
+<tr class="row-even"><td><p>Rosenbrock (N+1)</p></td>
 <td><p>10</p></td>
 <td><p>4000 / 3000</p></td>
 <td><p>mads ≤ 9.7, poll ≤ 8, search ≤ 7.3</p></td>
 </tr>
-<tr class="row-odd"><td><p>Rosenbrock (ORTHO N+1)</p></td>
+<tr class="row-odd"><td><p>Rosenbrock (N+1)</p></td>
 <td><p>20</p></td>
 <td><p>5000</p></td>
 <td><p>mads ≤ 20.5, poll ≤ 20, search ≤ 24.3</p></td>
@@ -555,10 +555,13 @@ same targets.</p>
 COCO <code class="docutils literal notranslate"><span class="pre">bbob-constrained</span></code> suite <span class="bibtex-citation" id="id1">[<a class="reference internal" href="references.html#id15" title="Nikolaus Hansen, Anne Auger, Raymond Ros, Olaf Mersmann, Tea Tušar, and Dimo Brockhoff. COCO: a platform for comparing continuous optimizers in a black-box setting. 2021. doi:10.1080/10556788.2020.1808977.">Hansen <em>et al.</em>, 2021</a>]</span>. Each COCO problem
 <span class="math notranslate nohighlight">\(x \mapsto f(x)\)</span> with constraints <span class="math notranslate nohighlight">\(g(x) \le 0\)</span> becomes a callable blackbox
 returning <code class="docutils literal notranslate"><span class="pre">[f,</span> <span class="pre">g]</span></code>, and every constraint uses the progressive barrier. A run stops as soon
-as COCO’s final target is hit, and unsolved instances are restarted (new start point and
-seed) until <code class="docutils literal notranslate"><span class="pre">budget_multiplier</span> <span class="pre">×</span> <span class="pre">dimension</span></code> evaluations are used.</p>
+as COCO’s final target is hit, and an unsolved instance is restarted (new start point and
+seed) until its <code class="docutils literal notranslate"><span class="pre">budget_multiplier</span> <span class="pre">×</span> <span class="pre">dimension</span></code> evaluations are used; COCO records the
+restarts of an instance as one trial. The seed and the start point of each restart depend
+only on the instance and the restart number, so any subset of the suite or batch split
+reproduces the same runs.</p>
 <p>The runner’s defaults are the configuration published below (<code class="docutils literal notranslate"><span class="pre">--preset</span> <span class="pre">A</span></code>): the
-<code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code> sampling search with <span class="math notranslate nohighlight">\(n_s = \min\{(n+1)(n+2)/2,\ 2n\}\)</span>, the <code class="docutils literal notranslate"><span class="pre">ORTHO_N+1</span></code>
+<code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code> sampling search with <span class="math notranslate nohighlight">\(n_s = \min\{(n+1)(n+2)/2,\ 2n\}\)</span>, the <code class="docutils literal notranslate"><span class="pre">N+1</span></code>
 poll and opportunistic evaluation, on dimensions 2, 3, 5 and 10, instances 1 to 15, with a
 budget of <span class="math notranslate nohighlight">\(100\,n\)</span>. The other published configurations are available as presets, and
 any option overrides its preset value.</p>
@@ -589,13 +592,13 @@ HTML report under <code class="docutils literal notranslate"><span class="pre">p
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A</span></code> (default)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">OMADS-A</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code> search, <span class="math notranslate nohighlight">\(n_s = \min\{(n+1)(n+2)/2,\ 2n\}\)</span>, <code class="docutils literal notranslate"><span class="pre">ORTHO_N+1</span></code> poll,
+<td><p><code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code> search, <span class="math notranslate nohighlight">\(n_s = \min\{(n+1)(n+2)/2,\ 2n\}\)</span>, <code class="docutils literal notranslate"><span class="pre">N+1</span></code> poll,
 opportunistic.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">B</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">OMADS-B</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code> search, <span class="math notranslate nohighlight">\(n_s = (n+1)(n+2)/2\)</span>, after every third failed poll,
-<code class="docutils literal notranslate"><span class="pre">ORTHO_N+1</span></code> poll, opportunistic.</p></td>
+<code class="docutils literal notranslate"><span class="pre">N+1</span></code> poll, opportunistic.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">halton</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">OMADS-Halton</span></code></p></td>
@@ -658,7 +661,7 @@ f43 to f54: an integer, <code class="docutils literal notranslate"><span class="
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--direction-type</span></code></p></td>
 <td><p>preset</p></td>
-<td><p>Poll directions: <code class="docutils literal notranslate"><span class="pre">ORTHO_2N</span></code> or <code class="docutils literal notranslate"><span class="pre">ORTHO_N+1</span></code>.</p></td>
+<td><p>Poll directions: <code class="docutils literal notranslate"><span class="pre">ORTHO_2N</span></code> or <code class="docutils literal notranslate"><span class="pre">N+1</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--opportunistic</span></code> / <code class="docutils literal notranslate"><span class="pre">--no-opportunistic</span></code></p></td>
 <td><p>preset</p></td>
@@ -676,9 +679,28 @@ f43 to f54: an integer, <code class="docutils literal notranslate"><span class="
 <td><p><code class="docutils literal notranslate"><span class="pre">1e-13</span></code></p></td>
 <td><p>GMESH minimum mesh size.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--seed</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--on-min-mesh</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stop</span></code></p></td>
+<td><p>When the poll size falls below <code class="docutils literal notranslate"><span class="pre">--tol</span></code> with budget left: <code class="docutils literal notranslate"><span class="pre">stop</span></code> the run (it is
+then restarted from a new point) or keep running the sampling <code class="docutils literal notranslate"><span class="pre">search</span></code> with the
+initial mesh until it improves (<code class="docutils literal notranslate"><span class="pre">&quot;on_min_mesh&quot;</span></code> option of <code class="docutils literal notranslate"><span class="pre">mads</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--seed</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1234</span></code></p></td>
 <td><p>Base seed, offset at each restart.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--max-restarts</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">20</span></code></p></td>
+<td><p>Maximum number of runs per instance.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--only</span></code></p></td>
+<td><p>all</p></td>
+<td><p>File listing the problems to run, one <code class="docutils literal notranslate"><span class="pre">function</span> <span class="pre">dimension</span> <span class="pre">instance</span></code> per line.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--folder-per-instance</span></code></p></td>
+<td><p>off</p></td>
+<td><p>Write each instance to its own folder, so that data sets can be assembled instance
+by instance.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--batches</span></code>, <code class="docutils literal notranslate"><span class="pre">--batch</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
@@ -712,11 +734,11 @@ poll.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(A)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;s_method&quot;:</span> <span class="pre">&quot;ACTIVE&quot;</span></code> (BiTPE) with smaller batches,
 <span class="math notranslate nohighlight">\(n_s = \min\{(n+1)(n+2)/2,\ 2n\}\)</span> (4, 6, 10 and 20 in dimensions 2, 3, 5 and
-10); <code class="docutils literal notranslate"><span class="pre">ORTHO_N+1</span></code> poll; <code class="docutils literal notranslate"><span class="pre">&quot;opportunistic&quot;:</span> <span class="pre">True</span></code>.</p></td>
+10); <code class="docutils literal notranslate"><span class="pre">N+1</span></code> poll; <code class="docutils literal notranslate"><span class="pre">&quot;opportunistic&quot;:</span> <span class="pre">True</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(B)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;s_method&quot;:</span> <span class="pre">&quot;ACTIVE&quot;</span></code> (BiTPE) with <span class="math notranslate nohighlight">\(n_s = (n+1)(n+2)/2\)</span>, run only after every
-third consecutive unsuccessful poll (<code class="docutils literal notranslate"><span class="pre">&quot;search_every&quot;:</span> <span class="pre">3</span></code>); <code class="docutils literal notranslate"><span class="pre">ORTHO_N+1</span></code> poll;
+third consecutive unsuccessful poll (<code class="docutils literal notranslate"><span class="pre">&quot;search_every&quot;:</span> <span class="pre">3</span></code>); <code class="docutils literal notranslate"><span class="pre">N+1</span></code> poll;
 <code class="docutils literal notranslate"><span class="pre">&quot;opportunistic&quot;:</span> <span class="pre">True</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HALTON</span></code></p></td>
@@ -769,105 +791,105 @@ precision within <span class="math notranslate nohighlight">\(100\,n\)</span> ev
 <tr class="row-even"><td><p>mads.main, ACTIVE (A)</p></td>
 <td><p>2</p></td>
 <td><p>810</p></td>
-<td><p>0.753</p></td>
-<td><p>0.554</p></td>
-<td><p>0.164</p></td>
+<td><p>0.765</p></td>
+<td><p>0.586</p></td>
+<td><p>0.169</p></td>
 </tr>
 <tr class="row-odd"><td><p>mads.main, ACTIVE (A)</p></td>
 <td><p>3</p></td>
 <td><p>810</p></td>
-<td><p>0.636</p></td>
-<td><p>0.456</p></td>
-<td><p>0.136</p></td>
+<td><p>0.667</p></td>
+<td><p>0.474</p></td>
+<td><p>0.135</p></td>
 </tr>
 <tr class="row-even"><td><p>mads.main, ACTIVE (A)</p></td>
 <td><p>5</p></td>
 <td><p>810</p></td>
-<td><p>0.421</p></td>
-<td><p>0.260</p></td>
-<td><p>0.096</p></td>
+<td><p>0.454</p></td>
+<td><p>0.278</p></td>
+<td><p>0.104</p></td>
 </tr>
 <tr class="row-odd"><td><p>mads.main, ACTIVE (A)</p></td>
 <td><p>10</p></td>
 <td><p>810</p></td>
-<td><p>0.272</p></td>
-<td><p>0.160</p></td>
-<td><p>0.101</p></td>
+<td><p>0.277</p></td>
+<td><p>0.186</p></td>
+<td><p>0.119</p></td>
 </tr>
 <tr class="row-even"><td><p>mads.main, ACTIVE (B)</p></td>
-<td><p>2</p></td>
-<td><p>810</p></td>
-<td><p>0.781</p></td>
-<td><p>0.572</p></td>
-<td><p>0.158</p></td>
-</tr>
-<tr class="row-odd"><td><p>mads.main, ACTIVE (B)</p></td>
-<td><p>3</p></td>
-<td><p>810</p></td>
-<td><p>0.621</p></td>
-<td><p>0.435</p></td>
-<td><p>0.122</p></td>
-</tr>
-<tr class="row-even"><td><p>mads.main, ACTIVE (B)</p></td>
-<td><p>5</p></td>
-<td><p>810</p></td>
-<td><p>0.419</p></td>
-<td><p>0.249</p></td>
-<td><p>0.073</p></td>
-</tr>
-<tr class="row-odd"><td><p>mads.main, ACTIVE (B)</p></td>
-<td><p>10</p></td>
-<td><p>810</p></td>
-<td><p>0.233</p></td>
-<td><p>0.104</p></td>
-<td><p>0.028</p></td>
-</tr>
-<tr class="row-even"><td><p>mads.main, HALTON search</p></td>
 <td><p>2</p></td>
 <td><p>810</p></td>
 <td><p>0.785</p></td>
-<td><p>0.637</p></td>
-<td><p>0.300</p></td>
+<td><p>0.585</p></td>
+<td><p>0.163</p></td>
+</tr>
+<tr class="row-odd"><td><p>mads.main, ACTIVE (B)</p></td>
+<td><p>3</p></td>
+<td><p>810</p></td>
+<td><p>0.652</p></td>
+<td><p>0.480</p></td>
+<td><p>0.132</p></td>
+</tr>
+<tr class="row-even"><td><p>mads.main, ACTIVE (B)</p></td>
+<td><p>5</p></td>
+<td><p>810</p></td>
+<td><p>0.430</p></td>
+<td><p>0.270</p></td>
+<td><p>0.079</p></td>
+</tr>
+<tr class="row-odd"><td><p>mads.main, ACTIVE (B)</p></td>
+<td><p>10</p></td>
+<td><p>810</p></td>
+<td><p>0.248</p></td>
+<td><p>0.119</p></td>
+<td><p>0.053</p></td>
+</tr>
+<tr class="row-even"><td><p>mads.main, HALTON search</p></td>
+<td><p>2</p></td>
+<td><p>810</p></td>
+<td><p>0.794</p></td>
+<td><p>0.644</p></td>
+<td><p>0.295</p></td>
 </tr>
 <tr class="row-odd"><td><p>mads.main, HALTON search</p></td>
 <td><p>3</p></td>
 <td><p>810</p></td>
-<td><p>0.651</p></td>
-<td><p>0.496</p></td>
-<td><p>0.216</p></td>
+<td><p>0.654</p></td>
+<td><p>0.495</p></td>
+<td><p>0.214</p></td>
 </tr>
 <tr class="row-even"><td><p>mads.main, HALTON search</p></td>
 <td><p>5</p></td>
 <td><p>810</p></td>
-<td><p>0.449</p></td>
-<td><p>0.288</p></td>
-<td><p>0.115</p></td>
+<td><p>0.460</p></td>
+<td><p>0.299</p></td>
+<td><p>0.130</p></td>
 </tr>
 <tr class="row-odd"><td><p>mads.main, HALTON search</p></td>
 <td><p>10</p></td>
 <td><p>810</p></td>
-<td><p>0.256</p></td>
-<td><p>0.153</p></td>
-<td><p>0.084</p></td>
+<td><p>0.268</p></td>
+<td><p>0.167</p></td>
+<td><p>0.094</p></td>
 </tr>
 <tr class="row-even"><td><p>mads.main, ACTIVE, ns = (n+1)(n+2)/2 + 10</p></td>
 <td><p>2</p></td>
 <td><p>810</p></td>
-<td><p>0.093</p></td>
-<td><p>0.005</p></td>
+<td><p>0.088</p></td>
+<td><p>0.006</p></td>
 <td><p>0.000</p></td>
 </tr>
 <tr class="row-odd"><td><p>mads.main, ACTIVE, ns = (n+1)(n+2)/2 + 10</p></td>
 <td><p>3</p></td>
 <td><p>810</p></td>
-<td><p>0.088</p></td>
-<td><p>0.010</p></td>
+<td><p>0.080</p></td>
+<td><p>0.011</p></td>
 <td><p>0.000</p></td>
 </tr>
 <tr class="row-even"><td><p>mads.main, ACTIVE, ns = (n+1)(n+2)/2 + 10</p></td>
 <td><p>5</p></td>
 <td><p>810</p></td>
-<td><p>0.025</p></td>
+<td><p>0.023</p></td>
 <td><p>0.001</p></td>
 <td><p>0.000</p></td>
 </tr>
@@ -875,7 +897,7 @@ precision within <span class="math notranslate nohighlight">\(100\,n\)</span> ev
 <td><p>10</p></td>
 <td><p>810</p></td>
 <td><p>0.015</p></td>
-<td><p>0.002</p></td>
+<td><p>0.001</p></td>
 <td><p>0.000</p></td>
 </tr>
 </tbody>
@@ -885,11 +907,15 @@ precision within <span class="math notranslate nohighlight">\(100\,n\)</span> ev
 <section id="runtime-distributions">
 <h3>Runtime distributions<a class="headerlink" href="#runtime-distributions" title="Link to this heading">#</a></h3>
 <p>The grid in <a class="reference internal" href="#f-coco-ecdf"><span class="std std-numref">Table 4</span></a> shows the empirical cumulative distribution functions
-(ECDFs) of the runtime, aggregated over all 54 functions, as produced by <code class="docutils literal notranslate"><span class="pre">cocopp</span></code>. Each curve
+(ECDFs) of the runtime, aggregated over all 54 functions, as computed by <code class="docutils literal notranslate"><span class="pre">cocopp</span></code>. Each curve
 gives the fraction of (function, target) pairs, for 41 targets between <span class="math notranslate nohighlight">\(10^{2}\)</span> and
-<span class="math notranslate nohighlight">\(10^{-6}\)</span>, solved after a given number of evaluations divided by the dimension. In the
-legends, <code class="docutils literal notranslate"><span class="pre">OMADS-A</span></code>, <code class="docutils literal notranslate"><span class="pre">OMADS-B</span></code> and <code class="docutils literal notranslate"><span class="pre">OMADS-Hal</span></code> stand for <code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(A)</span></code>,
-<code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(B)</span></code> and <code class="docutils literal notranslate"><span class="pre">HALTON</span></code> (<code class="docutils literal notranslate"><span class="pre">cocopp</span></code> truncates the labels).</p>
+<span class="math notranslate nohighlight">\(10^{-6}\)</span>, solved after a given number of evaluations divided by the dimension.
+<code class="docutils literal notranslate"><span class="pre">OMADS-A</span></code>, <code class="docutils literal notranslate"><span class="pre">OMADS-B</span></code> and <code class="docutils literal notranslate"><span class="pre">OMADS-Halton</span></code> stand for <code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(A)</span></code>, <code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(B)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">HALTON</span></code>. A curve is solid over the recorded runs, up to the median budget of the solver
+(●), and dotted beyond it, where <code class="docutils literal notranslate"><span class="pre">cocopp</span></code> simulates restarts by chaining unsuccessful runs.
+The shaded band is the OMADS budget. Each curve is labelled with its value at the OMADS
+budget and at <span class="math notranslate nohighlight">\(10^{7}\,n\)</span> evaluations, since the reference algorithms used budgets up to
+<span class="math notranslate nohighlight">\(10^{5}\)</span> times larger.</p>
 <div class="pst-scrollable-table-container"><span id="f-coco-ecdf"></span><table class="figure-grid table" id="id6">
 <caption><span class="caption-number">Table 4 </span><span class="caption-text">Runtime ECDFs aggregated over all <code class="docutils literal notranslate"><span class="pre">bbob-constrained</span></code> functions, in 2, 3,
 5 and 10 dimensions.</span><a class="headerlink" href="#id6" title="Link to this table">#</a></caption>
@@ -916,24 +942,38 @@ legends, <code class="docutils literal notranslate"><span class="pre">OMADS-A</s
 <span class="math notranslate nohighlight">\(79\)</span> of the <span class="math notranslate nohighlight">\(1000\)</span> evaluations available in dimension 10, and fewer than 10%
 of the runs reach <span class="math notranslate nohighlight">\(10^{-1}\)</span> in any dimension. Capping the batch at <span class="math notranslate nohighlight">\(2n\)</span>
 (<code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(A)</span></code>), or running the search after every third failed poll only
-(<code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(B)</span></code>), together with the cheaper <code class="docutils literal notranslate"><span class="pre">ORTHO_N+1</span></code> poll and opportunistic
+(<code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(B)</span></code>), together with the cheaper <code class="docutils literal notranslate"><span class="pre">N+1</span></code> poll and opportunistic
 evaluation, brings the <code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code> search level with the <code class="docutils literal notranslate"><span class="pre">HALTON</span></code> configuration.</p></li>
-<li><p>In dimension 10, <code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(A)</span></code> is the best configuration at every precision: 27.2% of
-the runs reach <span class="math notranslate nohighlight">\(10^{-1}\)</span> (25.6% for <code class="docutils literal notranslate"><span class="pre">HALTON</span></code>), 16.0% reach <span class="math notranslate nohighlight">\(10^{-3}\)</span>
-(15.3%) and 10.1% reach <span class="math notranslate nohighlight">\(10^{-6}\)</span> (8.4%). In dimension 5 the two <code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code>
-configurations are within three points of <code class="docutils literal notranslate"><span class="pre">HALTON</span></code>.</p></li>
-<li><p>In dimensions 2 and 3, <code class="docutils literal notranslate"><span class="pre">HALTON</span></code> remains ahead, mostly at tight precisions; there the
-one-point sampling search leaves almost the whole budget to the model search and the poll.</p></li>
+<li><p>In dimension 10, <code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(A)</span></code> is the best configuration at every precision: 27.7% of
+the runs reach <span class="math notranslate nohighlight">\(10^{-1}\)</span> (26.8% for <code class="docutils literal notranslate"><span class="pre">HALTON</span></code>), 18.6% reach <span class="math notranslate nohighlight">\(10^{-3}\)</span>
+(16.7%) and 11.9% reach <span class="math notranslate nohighlight">\(10^{-6}\)</span> (9.4%). In dimension 5, <code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(A)</span></code> is within
+three points of <code class="docutils literal notranslate"><span class="pre">HALTON</span></code> at every precision.</p></li>
+<li><p>In dimensions 2 and 3, <code class="docutils literal notranslate"><span class="pre">HALTON</span></code> remains ahead at tight precisions (<span class="math notranslate nohighlight">\(10^{-6}\)</span> is
+reached by 29.5% of the runs against 16.9% for <code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(A)</span></code> in dimension 2, and 21.4%
+against 13.5% in dimension 3); there the one-point sampling search leaves almost the whole
+budget to the model search and the poll.</p></li>
 <li><p>The runtime distributions (<a class="reference internal" href="#f-coco-ecdf"><span class="std std-numref">Table 4</span></a>) give a complementary view, over 41
-targets instead of three precisions. In dimension 2, both <code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code> configurations solve
-about 98% of the (function, target) pairs within their budget, more than <code class="docutils literal notranslate"><span class="pre">HALTON</span></code> (91%)
-and fmincon (92%), and close to COBYLA and AL1-CMA-ES, which use up to <span class="math notranslate nohighlight">\(10^{7}\,n\)</span>
-evaluations. In dimension 10, <code class="docutils literal notranslate"><span class="pre">HALTON</span></code> solves slightly more pairs (55%) than
-<code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(A)</span></code> (52%) and <code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(B)</span></code> (50%): it reaches more of the easy targets, while
-<code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(A)</span></code> reaches more of the tight ones.</p></li>
+targets instead of three precisions. In dimension 2, within the budget of <span class="math notranslate nohighlight">\(100\,n\)</span>
+evaluations, both <code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code> configurations solve about 61% of the (function, target)
+pairs and <code class="docutils literal notranslate"><span class="pre">HALTON</span></code> 67%; at the same number of evaluations COBYLA solves 94%, fmincon 76%
+and AL1-CMA-ES 8%. With the restarts simulated by <code class="docutils literal notranslate"><span class="pre">cocopp</span></code>, the <code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code>
+configurations reach 97% (<code class="docutils literal notranslate"><span class="pre">A</span></code>) and 98% (<code class="docutils literal notranslate"><span class="pre">B</span></code>), more than <code class="docutils literal notranslate"><span class="pre">HALTON</span></code> (91%) and fmincon
+(92%), and close to COBYLA and AL1-CMA-ES (100%), which use up to <span class="math notranslate nohighlight">\(10^{7}\,n\)</span>
+evaluations. In dimension 10, <code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(A)</span></code> solves the most pairs, both within the budget
+(28%, against 27% for <code class="docutils literal notranslate"><span class="pre">HALTON</span></code> and 24% for <code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(B)</span></code>) and with restarts (58%, 57%
+and 52%).</p></li>
 <li><p>Smaller batches generalize better than a less frequent search: <code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(B)</span></code>, which keeps
 the large batches, is close to <code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(A)</span></code> in dimensions 2 to 5 but falls behind in
 dimension 10.</p></li>
+<li><p>Continuing the sampling search when the poll size falls below <code class="docutils literal notranslate"><span class="pre">tol</span></code>
+(<code class="docutils literal notranslate"><span class="pre">&quot;on_min_mesh&quot;:</span> <span class="pre">&quot;search&quot;</span></code>), instead of restarting the run from a new point, does not
+change these results. Only 2% to 6% of the instances stop before their budget (101, 66
+and 186 of 3240 for <code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(A)</span></code>, <code class="docutils literal notranslate"><span class="pre">ACTIVE</span> <span class="pre">(B)</span></code> and <code class="docutils literal notranslate"><span class="pre">HALTON</span></code>, none for the first
+<code class="docutils literal notranslate"><span class="pre">ACTIVE</span></code> configuration); rerun with the continuation, 81, 47 and 169 of them end at the
+same value, the others split between gains and losses (11/9, 5/14 and 17/0), and every
+fraction above is unchanged to the third decimal. With <code class="docutils literal notranslate"><span class="pre">HALTON</span></code>, the continuation
+mostly stalls (its points around the incumbent are already in the cache) and the run is
+restarted anyway.</p></li>
 <li><p>COBYLA and fmincon, two model-based local solvers, are faster on these constrained,
 mostly smooth functions; they also reach more targets because they were run with budgets
 several orders of magnitude larger.</p></li>
@@ -961,16 +1001,19 @@ benchmarking packages (<code class="docutils literal notranslate"><span class="p
 budget of <span class="math notranslate nohighlight">\(100\,n\)</span>, each split into 12 batches executed in parallel (a batch that
 fails is run again once);</p></li>
 <li><p>gathers the batches of each preset into <code class="docutils literal notranslate"><span class="pre">exdata/OMADS-A</span></code>, <code class="docutils literal notranslate"><span class="pre">exdata/OMADS-B</span></code>,
-<code class="docutils literal notranslate"><span class="pre">exdata/OMADS-Halton</span></code> and <code class="docutils literal notranslate"><span class="pre">exdata/OMADS-ACTIVE</span></code>;</p></li>
+<code class="docutils literal notranslate"><span class="pre">exdata/OMADS-Halton</span></code> and <code class="docutils literal notranslate"><span class="pre">exdata/OMADS-ACTIVE</span></code>, with one folder per instance and
+a <code class="docutils literal notranslate"><span class="pre">runs.txt</span></code> log of the runs each instance needed;</p></li>
 <li><p>post-processes <code class="docutils literal notranslate"><span class="pre">OMADS-A</span></code>, <code class="docutils literal notranslate"><span class="pre">OMADS-B</span></code> and <code class="docutils literal notranslate"><span class="pre">OMADS-Halton</span></code> with <code class="docutils literal notranslate"><span class="pre">cocopp</span></code> against
 COBYLA, AL1-CMA-ES, fmincon and random search (full HTML report in <code class="docutils literal notranslate"><span class="pre">ppdata/repro</span></code>);</p></li>
-<li><p>writes the runtime ECDFs (<a class="reference internal" href="#f-coco-ecdf"><span class="std std-numref">Table 4</span></a>) and, from all four presets, the summary
+<li><p>draws the runtime ECDFs (<a class="reference internal" href="#f-coco-ecdf"><span class="std std-numref">Table 4</span></a>) from the <code class="docutils literal notranslate"><span class="pre">cocopp</span></code> curves with
+<code class="docutils literal notranslate"><span class="pre">plot_ecdf.py</span></code>, in a light and a dark version, and, from all four presets, the summary
 chart and table (<a class="reference internal" href="#f-coco-summary"><span class="std std-numref">Figure 4</span></a> and <a class="reference internal" href="#t-coco-summary"><span class="std std-numref">Table 3</span></a>) to
-<code class="docutils literal notranslate"><span class="pre">docs_src/media/figures/coco</span></code>. Rebuild the documentation with
+<code class="docutils literal notranslate"><span class="pre">docs_src/media/figures/coco</span></code>; the 2D ECDF shown in the README is copied to
+<code class="docutils literal notranslate"><span class="pre">docs_src/_static</span></code>. Rebuild the documentation with
 <code class="docutils literal notranslate"><span class="pre">sphinx-build</span> <span class="pre">-b</span> <span class="pre">html</span> <span class="pre">docs_src</span> <span class="pre">docs</span></code> to update this page.</p></li>
 </ol>
-<p>On a 24-core workstation with 12 parallel processes, the runs take about 8 to 10 hours, most
-of it for presets <code class="docutils literal notranslate"><span class="pre">A</span></code> and <code class="docutils literal notranslate"><span class="pre">B</span></code> in dimension 10, and <code class="docutils literal notranslate"><span class="pre">cocopp</span></code> about half an hour more.</p>
+<p>On a 24-core workstation with 20 parallel processes (<code class="docutils literal notranslate"><span class="pre">--workers</span> <span class="pre">20</span></code>), the runs of the four
+presets take about 1.8 hours, and <code class="docutils literal notranslate"><span class="pre">cocopp</span></code> about 15 minutes more.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="id7">
 <caption><span class="caption-number">Table 5 </span><span class="caption-text">Options of <code class="docutils literal notranslate"><span class="pre">reproduce_results.py</span></code></span><a class="headerlink" href="#id7" title="Link to this table">#</a></caption>
 <colgroup>
@@ -1014,18 +1057,39 @@ run out of memory; lower it if batches fail with memory errors.</p></td>
 <td><p>off</p></td>
 <td><p>Reuse existing <code class="docutils literal notranslate"><span class="pre">exdata/</span></code> data and only post-process.</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--on-min-mesh</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stop</span></code></p></td>
+<td><p>Passed to the runner; with <code class="docutils literal notranslate"><span class="pre">search</span></code> the algorithms are named <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-search</span></code> and
+the report and figures go to <code class="docutils literal notranslate"><span class="pre">ppdata/repro-search</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--reuse</span></code></p></td>
+<td><p>off</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exdata/</span></code> folder of an earlier campaign of the same code: only the instances it
+restarted are run again, the others are copied (their runs do not depend on
+<code class="docutils literal notranslate"><span class="pre">--on-min-mesh</span></code>).</p></td>
+</tr>
 </tbody>
 </table>
 </div>
 <p>A single configuration can also be run on its own, for example
 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">benchmarks/coco/run_mads_bbob_constrained.py</span> <span class="pre">--preset</span> <span class="pre">B</span></code>, and post-processed with
 <code class="docutils literal notranslate"><span class="pre">benchmarks/coco/postprocess_bbob_constrained.py</span></code> and
-<code class="docutils literal notranslate"><span class="pre">benchmarks/coco/summarize_bbob_constrained.py</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">benchmarks/coco/summarize_bbob_constrained.py</span></code>. <code class="docutils literal notranslate"><span class="pre">benchmarks/coco/run_single_problem.py</span></code>
+runs one problem with the same formulation and options (by default f1, the sphere with one
+linear constraint, in dimension 10, which preset <code class="docutils literal notranslate"><span class="pre">A</span></code> does not solve to the final target
+within <span class="math notranslate nohighlight">\(100\,n\)</span> evaluations) and prints a summary of its instances; for example
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">benchmarks/coco/run_single_problem.py</span> <span class="pre">-i</span> <span class="pre">1-3</span> <span class="pre">--direction-type</span> <span class="pre">ORTHO_2N</span></code>. With
+<code class="docutils literal notranslate"><span class="pre">--plot</span></code> it also draws the objective trajectory of the runs: the best
+<span class="math notranslate nohighlight">\(f - f_{\text{opt}}\)</span> so far against the objective evaluations, as the band between the
+5th and 95th percentiles of the instances with their mean and median.
+<code class="docutils literal notranslate"><span class="pre">benchmarks/coco/plot_trajectory.py</span></code> draws the same figure from any COCO data folders,
+pooled (e.g. several seeds) or as labelled series to compare configurations.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The sampling search draws random numbers that are not all controlled by the run seed, so
-repeated campaigns give slightly different individual runs. The aggregated fractions and
-runtime distributions agree to within about one percentage point.</p>
+<p>With a given version of OMADS and of its dependencies, the runs are deterministic: a
+campaign, a batch or a single instance (<code class="docutils literal notranslate"><span class="pre">--only</span></code>) reproduces the same evaluations.
+Changes to the code, or to NumPy and SciPy, change individual runs; the aggregated
+fractions and runtime distributions then typically move by one or two percentage points.</p>
 </div>
 </section>
 </section>
@@ -1153,7 +1217,7 @@ runtime distributions agree to within about one percentage point.</p>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     <br/>
   </p>
 </div>

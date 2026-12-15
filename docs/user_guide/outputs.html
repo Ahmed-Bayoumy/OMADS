@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Outputs &#8212; OMADS 2610</title>
+    <title>Outputs &#8212; OMADS 2612.1</title>
   
   
   
@@ -32,8 +32,8 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.min.css" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2ebac5eb" />
   
@@ -43,12 +43,12 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=c14009a4"></script>
+    <script src="../_static/documentation_options.js?v=71ff3980"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=fd10adb8"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.js"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/outputs';</script>
@@ -59,7 +59,7 @@
     <link rel="prev" title="Configuration reference" href="configuration.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2610" />
+  <meta name="docsearch:version" content="2612.1" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -129,8 +129,8 @@
     
     
     
-    <img src="../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2610 - Home"/>
-    <img src="../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2610 - Home"/>
+    <img src="../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2612.1 - Home"/>
+    <img src="../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2612.1 - Home"/>
   
   
 </a></div>
@@ -422,6 +422,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#name-all-out"><code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_all.out</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#coords-json"><code class="docutils literal notranslate"><span class="pre">coords.json</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-objective-files">Multi-objective files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uaraf-decisions-csv"><code class="docutils literal notranslate"><span class="pre">UARAF_decisions.csv</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -526,18 +527,24 @@
 <td><p>Final mesh size of the best frame centre.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HV</span></code></p></td>
-<td><p>Hypervolume of the Pareto front for multi-objective runs, <code class="docutils literal notranslate"><span class="pre">&quot;NA&quot;</span></code> otherwise.</p></td>
+<td><p>Hypervolume of the Pareto front for multi-objective runs, <code class="docutils literal notranslate"><span class="pre">&quot;NA&quot;</span></code> otherwise:
+scaled to <span class="math notranslate nohighlight">\([0, 1]\)</span> with <code class="docutils literal notranslate"><span class="pre">ref_point</span></code> and <code class="docutils literal notranslate"><span class="pre">ideal_point</span></code>, raw with
+<code class="docutils literal notranslate"><span class="pre">ref_point</span></code> only. Without <code class="docutils literal notranslate"><span class="pre">ref_point</span></code> it is relative to the front itself and
+cannot be compared across runs (see <a class="reference internal" href="configuration.html"><span class="doc">Configuration reference</span></a>).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Secondary</span> <span class="pre">fmin</span></code>, <code class="docutils literal notranslate"><span class="pre">Secondary</span> <span class="pre">hmin</span></code></p></td>
 <td><p>(<code class="docutils literal notranslate"><span class="pre">poll.main</span></code> only) Objective and violation of the best infeasible point.</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">multisource</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code> unless the input has a <code class="docutils literal notranslate"><span class="pre">multisource</span></code> block. Otherwise a dictionary with
+<code class="docutils literal notranslate"><span class="pre">reference</span></code> (its name), <code class="docutils literal notranslate"><span class="pre">evaluations</span></code> (runs per source), <code class="docutils literal notranslate"><span class="pre">cost_reference_units</span></code>
+(total cost in reference runs), <code class="docutils literal notranslate"><span class="pre">backfill_cost_reference_units</span></code> (cost of backfill
+runs not charged to the budget), <code class="docutils literal notranslate"><span class="pre">decisions</span></code> (count of each verdict, see below),
+<code class="docutils literal notranslate"><span class="pre">edges</span></code> (learned source pairs), <code class="docutils literal notranslate"><span class="pre">calibration</span></code> (<code class="docutils literal notranslate"><span class="pre">n_outcomes</span></code>, <code class="docutils literal notranslate"><span class="pre">n_useful</span></code>,
+<code class="docutils literal notranslate"><span class="pre">miss_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">coverage_2sigma</span></code>) and, in parallel mode, <code class="docutils literal notranslate"><span class="pre">parallel_utilization</span></code>.</p></td>
+</tr>
 </tbody>
 </table>
-</div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>In this release <code class="docutils literal notranslate"><span class="pre">poll.main</span></code> reports <code class="docutils literal notranslate"><span class="pre">nbb_evals</span> <span class="pre">=</span> <span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">nb_success</span> <span class="pre">=</span> <span class="pre">0</span></code> whatever
-the run did. Use <code class="docutils literal notranslate"><span class="pre">niterations</span></code> or the <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_all.out</span></code> file to count evaluations.</p>
 </div>
 <p>The second and third items are the poll (<code class="docutils literal notranslate"><span class="pre">Dirs2n</span></code>) and search (<code class="docutils literal notranslate"><span class="pre">EfficientExploration</span></code>)
 objects at the end of the run, for users who want to inspect the final mesh or sampler.</p>
@@ -548,9 +555,10 @@ objects at the end of the run, for users who want to inspect the final mesh or s
 ├── OMADS.log                      # always: settings, per-iteration status, run summary
 ├── &lt;name&gt;_run/
 │   ├── &lt;name&gt;_all.out             # save_results=True: one row per evaluation
-│   └── coords.json                # save_coordinates=True (poll.main): poll points per iteration
-└── &lt;name&gt;_ND/
-    └── &lt;name&gt;_Pareto.out          # multi-objective runs
+│   └── coords.json                # save_coordinates=True: evaluated points per step
+├── &lt;name&gt;_ND/
+│   └── &lt;name&gt;_Pareto.out          # multi-objective runs
+└── UARAF_decisions.csv            # multisource runs, in conf["save_dir"]
 </pre></div>
 </div>
 <section id="omads-log">
@@ -631,17 +639,59 @@ trajectory:</p>
 <span class="p">}</span>
 </pre></div>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p><code class="docutils literal notranslate"><span class="pre">save_coordinates</span></code> works with <code class="docutils literal notranslate"><span class="pre">poll.main</span></code>. With <code class="docutils literal notranslate"><span class="pre">mads.main</span></code> it raises an
-<code class="docutils literal notranslate"><span class="pre">IndexError</span></code> at the end of the run in this release.</p>
-</div>
 </section>
 <section id="multi-objective-files">
 <h3>Multi-objective files<a class="headerlink" href="#multi-objective-files" title="Link to this heading">#</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_Pareto.out</span></code> has the same columns as <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_all.out</span></code>. In this release it only
-keeps the starting point, so extract the front from <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_all.out</span></code> instead; see
-<a class="reference internal" href="../tutorials/multiobjective.html"><span class="doc">Multi-objective optimization</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_Pareto.out</span></code> has the same columns as <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_all.out</span></code> and holds the current
+non-dominated feasible points (the best infeasible ones while no feasible point is known),
+one per objective vector, with the iteration, frame size and step they were evaluated
+with. It is rewritten at every iteration; see <a class="reference internal" href="../tutorials/multiobjective.html"><span class="doc">Multi-objective optimization</span></a>.</p>
+</section>
+<section id="uaraf-decisions-csv">
+<h3><code class="docutils literal notranslate"><span class="pre">UARAF_decisions.csv</span></code><a class="headerlink" href="#uaraf-decisions-csv" title="Link to this heading">#</a></h3>
+<p>Written in <code class="docutils literal notranslate"><span class="pre">multisource[&quot;conf&quot;][&quot;save_dir&quot;]</span></code> at the end of every step of a multisource
+run, with one row per trial point:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eval_no</span></code></p></td>
+<td><p>Evaluation counter when the reference evaluated the point (empty if it did not).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">verdict</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">warmup</span></code> (evaluated by every source during the warm-up), <code class="docutils literal notranslate"><span class="pre">reference</span></code> (the
+reference was selected directly), <code class="docutils literal notranslate"><span class="pre">verify</span></code> (sent to the reference after a cheaper
+evaluation), <code class="docutils literal notranslate"><span class="pre">reject</span></code> (discarded without a reference run), <code class="docutils literal notranslate"><span class="pre">audit</span></code> (rejected,
+then evaluated by the reference on an idle worker in parallel mode),
+<code class="docutils literal notranslate"><span class="pre">source_failed</span></code> (the cheaper source failed, so the reference was run) or
+<code class="docutils literal notranslate"><span class="pre">budget</span></code> (not evaluated because the budget ran out).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">source</span></code></p></td>
+<td><p>Source selected by UARAF for the decision.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">u</span></code></p></td>
+<td><p>Estimated probability that the point improves the search.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">guards</span></code></p></td>
+<td><p>Safety guards that prevented a rejection, separated by <code class="docutils literal notranslate"><span class="pre">;</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">useful</span></code></p></td>
+<td><p>For points evaluated by the reference after a decision: whether the reference value
+was useful.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
+<td><p>The design variables.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 </section>
 </section>
@@ -719,7 +769,7 @@ keeps the starting point, so extract the front from <code class="docutils litera
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     <br/>
   </p>
 </div>

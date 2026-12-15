@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Blackbox evaluation &#8212; OMADS 2610</title>
+    <title>Blackbox evaluation &#8212; OMADS 2612.1</title>
   
   
   
@@ -32,8 +32,8 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.min.css" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2ebac5eb" />
   
@@ -43,12 +43,12 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=c14009a4"></script>
+    <script src="../_static/documentation_options.js?v=71ff3980"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=fd10adb8"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.js"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/blackbox';</script>
@@ -56,10 +56,10 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Results post-processing" href="postprocessing.html" />
-    <link rel="prev" title="Multi-objective optimization" href="multiobjective.html" />
+    <link rel="prev" title="Multisource optimization" href="multisource.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2610" />
+  <meta name="docsearch:version" content="2612.1" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -129,8 +129,8 @@
     
     
     
-    <img src="../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2610 - Home"/>
-    <img src="../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2610 - Home"/>
+    <img src="../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2612.1 - Home"/>
+    <img src="../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2612.1 - Home"/>
   
   
 </a></div>
@@ -410,6 +410,7 @@
 <li class="toctree-l1"><a class="reference internal" href="toy_problems.html">Toy problems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="constrained.html">Constrained optimization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="multiobjective.html">Multi-objective optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multisource.html">Multisource optimization</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Blackbox evaluation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="postprocessing.html">Results post-processing</a></li>
 </ul>
@@ -497,7 +498,7 @@ them in the <code class="docutils literal notranslate"><span class="pre">constan
 the callable. OMADS then calls <code class="docutils literal notranslate"><span class="pre">blackbox(x,</span> <span class="pre">constants)</span></code>: the first argument is reserved
 for the design variables and the second for the <code class="docutils literal notranslate"><span class="pre">constants</span></code> list.</p>
 <div class="literal-block-wrapper docutils container" id="id1">
-<div class="code-block-caption"><span class="caption-number">Listing 13 </span><span class="caption-text">constants.py</span><a class="headerlink" href="#id1" title="Link to this code">#</a></div>
+<div class="code-block-caption"><span class="caption-number">Listing 14 </span><span class="caption-text">constants.py</span><a class="headerlink" href="#id1" title="Link to this code">#</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""Pass fixed parameters to the blackbox through evaluator["constants"]."""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">OMADS</span><span class="w"> </span><span class="kn">import</span> <span class="n">mads</span>
@@ -544,7 +545,7 @@ command line, the working directory, time-outs and error handling.</p>
 from <code class="docutils literal notranslate"><span class="pre">input.inp</span></code> and writes the objective, then one constraint per line, to
 <code class="docutils literal notranslate"><span class="pre">output.out</span></code>:</p>
 <div class="literal-block-wrapper docutils container" id="id2">
-<div class="code-block-caption"><span class="caption-number">Listing 14 </span><span class="caption-text">simulator.py</span><a class="headerlink" href="#id2" title="Link to this code">#</a></div>
+<div class="code-block-caption"><span class="caption-number">Listing 15 </span><span class="caption-text">simulator.py</span><a class="headerlink" href="#id2" title="Link to this code">#</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""A stand-in for an external simulation code.</span>
 
 <span class="sd">Reads one design variable per line from input.inp, writes the objective and</span>
@@ -562,7 +563,7 @@ from <code class="docutils literal notranslate"><span class="pre">input.inp</spa
 <p>The wrapper writes the input, runs the program and parses the output. When the run fails or
 times out, it returns <code class="docutils literal notranslate"><span class="pre">inf</span></code> values, so OMADS rejects the point and carries on:</p>
 <div class="literal-block-wrapper docutils container" id="id3">
-<div class="code-block-caption"><span class="caption-number">Listing 15 </span><span class="caption-text">executable.py</span><a class="headerlink" href="#id3" title="Link to this code">#</a></div>
+<div class="code-block-caption"><span class="caption-number">Listing 16 </span><span class="caption-text">executable.py</span><a class="headerlink" href="#id3" title="Link to this code">#</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""Optimize an external program by wrapping it in a Python callable."""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
@@ -613,15 +614,11 @@ is <span class="math notranslate nohighlight">\(f(0.5, 1.5) = 0.5\)</span>.</p>
 <span class="sd-summary-text">Built-in executable mode (<code class="docutils literal notranslate"><span class="pre">evaluator[&quot;blackbox&quot;]</span></code> as a file name)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <p class="sd-card-text">OMADS can also run an executable directly when <code class="docutils literal notranslate"><span class="pre">blackbox</span></code> is a file name. Set <code class="docutils literal notranslate"><span class="pre">path</span></code>
 (the working directory), <code class="docutils literal notranslate"><span class="pre">input</span></code>, <code class="docutils literal notranslate"><span class="pre">output</span></code>, and optionally <code class="docutils literal notranslate"><span class="pre">command_options</span></code> and
-<code class="docutils literal notranslate"><span class="pre">timeout</span></code>. OMADS runs <code class="docutils literal notranslate"><span class="pre">./&lt;blackbox&gt;</span> <span class="pre">&lt;command_options&gt;</span></code> (on Windows, the
+<code class="docutils literal notranslate"><span class="pre">timeout</span></code>. Before each evaluation OMADS writes the point to the input file (one
+coordinate per line), runs <code class="docutils literal notranslate"><span class="pre">./&lt;blackbox&gt;</span> <span class="pre">&lt;command_options&gt;</span></code> (on Windows, the
 <code class="docutils literal notranslate"><span class="pre">command_options</span></code> string, or the blackbox name) and reads one value per line from the
-output file.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p class="sd-card-text">In this release the built-in mode does <strong>not</strong> write the input file before running
-the executable, so the program reads stale inputs. Use the wrapper approach above
-until this is fixed.</p>
-</div>
+output file: the objective, then the constraints. A non-zero exit code or a timeout
+counts as a failed evaluation.</p>
 </div>
 </details></section>
 <section id="serial-mode">
@@ -643,7 +640,7 @@ worthwhile when the blackbox is expensive. Set <code class="docutils literal not
 the number of worker processes. <code class="docutils literal notranslate"><span class="pre">np</span></code> is capped at the number of CPU cores, and the worker
 pool is created once and reused for the whole run.</p>
 <div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-number">Listing 16 </span><span class="caption-text">parallel.py</span><a class="headerlink" href="#id4" title="Link to this code">#</a></div>
+<div class="code-block-caption"><span class="caption-number">Listing 17 </span><span class="caption-text">parallel.py</span><a class="headerlink" href="#id4" title="Link to this code">#</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""Evaluate poll and search points in parallel processes."""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 
@@ -708,12 +705,12 @@ processes re-import it on Windows and macOS.</p></li>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="multiobjective.html"
+       href="multisource.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Multi-objective optimization</p>
+        <p class="prev-next-title">Multisource optimization</p>
       </div>
     </a>
     <a class="right-next"
@@ -770,7 +767,7 @@ processes re-import it on Windows and macOS.</p></li>
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     <br/>
   </p>
 </div>

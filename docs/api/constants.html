@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Constants and enumerations &#8212; OMADS 2610</title>
+    <title>Constants and enumerations &#8212; OMADS 2612.1</title>
   
   
   
@@ -32,8 +32,8 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.min.css" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2ebac5eb" />
   
@@ -43,12 +43,12 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=c14009a4"></script>
+    <script src="../_static/documentation_options.js?v=71ff3980"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=fd10adb8"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/constants';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -58,7 +58,7 @@
     <link rel="prev" title="Results and metrics" href="results.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2610" />
+  <meta name="docsearch:version" content="2612.1" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -128,8 +128,8 @@
     
     
     
-    <img src="../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2610 - Home"/>
-    <img src="../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2610 - Home"/>
+    <img src="../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2612.1 - Home"/>
+    <img src="../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2612.1 - Home"/>
   
   
 </a></div>
@@ -424,6 +424,7 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#OMADS._utils._globals.PassException"><code class="docutils literal notranslate"><span class="pre">PassException</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#OMADS._utils._globals.StopEvaluation"><code class="docutils literal notranslate"><span class="pre">StopEvaluation</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#OMADS._utils._globals.DType"><code class="docutils literal notranslate"><span class="pre">DType</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#OMADS._utils._globals.DType.zero"><code class="docutils literal notranslate"><span class="pre">DType.zero</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#OMADS._utils._globals.DType.precision"><code class="docutils literal notranslate"><span class="pre">DType.precision</span></code></a></li>
@@ -636,16 +637,16 @@
 #  email: <a class="reference external" href="mailto:ahmed&#46;bayoumy&#37;&#52;&#48;mail&#46;mcgill&#46;ca">ahmed<span>&#46;</span>bayoumy<span>&#64;</span>mail<span>&#46;</span>mcgill<span>&#46;</span>ca</a>                                                #
 #                                                                                     #
 #  This program is free software: you can redistribute it and/or modify it under the  #
-#  terms of the GNU General Public License as published by the Free Software   #
+#  terms of the GNU General Public License as published by the Free Software          #
 #  Foundation, either version 3 of the License, or (at your option) any later         #
 #  version.                                                                           #
 #                                                                                     #
 #  This program is distributed in the hope that it will be useful, but WITHOUT ANY    #
 #  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A    #
-#  PARTICULAR PURPOSE.  See the GNU General Public License for more details.   #
+#  PARTICULAR PURPOSE.  See the GNU General Public License for more details.          #
 #                                                                                     #
-#  You should have received a copy of the GNU General Public License along     #
-#  with this program. If not, see &lt;<a class="reference external" href="https://www.gnu.org/licenses/">https://www.gnu.org/licenses/</a>&gt;.     #
+#  You should have received a copy of the GNU General Public License along            #
+#  with this program. If not, see &lt;<a class="reference external" href="https://www.gnu.org/licenses/">https://www.gnu.org/licenses/</a>&gt;.                    #
 #                                                                                     #
 #  You can find information on OMADS at                                               #
 #  <a class="github reference external" href="https://github.com/Ahmed-Bayoumy/OMADS">Ahmed-Bayoumy/OMADS</a>                                             #
@@ -656,6 +657,16 @@
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">OMADS._utils._globals.</span></span><span class="sig-name descname"><span class="pre">PassException</span></span><a class="reference internal" href="../_modules/OMADS/_utils/_globals.html#PassException"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#OMADS._utils._globals.PassException" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
 <p>Custom exception that can be used to pass silently.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="OMADS._utils._globals.StopEvaluation">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">OMADS._utils._globals.</span></span><span class="sig-name descname"><span class="pre">StopEvaluation</span></span><a class="reference internal" href="../_modules/OMADS/_utils/_globals.html#StopEvaluation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#OMADS._utils._globals.StopEvaluation" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>Raised from a callable blackbox to stop the run.</p>
+<p>Any other exception raised by the blackbox marks that evaluation as failed
+and the run goes on; this one propagates out of <code class="docutils literal notranslate"><span class="pre">mads.main</span></code>,
+<code class="docutils literal notranslate"><span class="pre">poll.main</span></code> and <code class="docutils literal notranslate"><span class="pre">search.main</span></code>.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -1345,7 +1356,7 @@ check: <a class="reference external" href="https://numpy.org/doc/stable/user/bas
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     <br/>
   </p>
 </div>

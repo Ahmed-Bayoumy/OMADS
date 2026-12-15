@@ -1,0 +1,805 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Multisource optimization &#8212; OMADS 2612.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.min.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2ebac5eb" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=71ff3980"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/multisource';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Blackbox evaluation" href="blackbox.html" />
+    <link rel="prev" title="Multi-objective optimization" href="multiobjective.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2612.1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2612.1 - Home"/>
+    <img src="../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2612.1 - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarking.html">
+    Benchmarking
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/configuration.html">
+    Configuration reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/outputs.html">
+    Outputs
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../references.html">
+    References
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ahmed-Bayoumy/OMADS" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../background.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../benchmarking.html">
+    Benchmarking
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/configuration.html">
+    Configuration reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/outputs.html">
+    Outputs
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../references.html">
+    References
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Ahmed-Bayoumy/OMADS" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="toy_problems.html">Toy problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constrained.html">Constrained optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiobjective.html">Multi-objective optimization</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Multisource optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="blackbox.html">Blackbox evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="postprocessing.html">Results post-processing</a></li>
+</ul>
+</div>
+</nav></div>
+        <div class="sidebar-primary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installation">Installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-works">How it works</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-three-fidelities-of-a-constrained-rosenbrock-problem">Example: three fidelities of a constrained Rosenbrock problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#budget">Budget</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parallel-mode">Parallel mode</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tips">Tips</a></li>
+</ul>
+  </nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Tutorials</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Multisource optimization</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="multisource-optimization">
+<h1>Multisource optimization<a class="headerlink" href="#multisource-optimization" title="Link to this heading">#</a></h1>
+<p>Engineering problems often come with several codes that compute the same quantities at
+different costs, for example a high-fidelity analysis and cheaper approximations built
+from simpler discipline models. OMADS can use all of them in one run. You declare the
+codes as <em>sources</em> and choose the most trusted one as the <em>reference</em>. For each trial
+point, the companion package <a class="reference external" href="https://github.com/Ahmed-Bayoumy/UARAF">UARAF</a> decides
+whether the reference evaluation is worth its cost. Points that are unlikely to improve the
+search are discarded after a cheap evaluation. Every other point is evaluated by the
+reference.</p>
+<p>Only reference values enter the cache and the barrier, so the MADS iteration is
+unchanged. The incumbent, <code class="docutils literal notranslate"><span class="pre">xmin</span></code>, <code class="docutils literal notranslate"><span class="pre">fmin</span></code> and the points of a Pareto front are always
+reference values.</p>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h2>
+<p>Multisource mode needs UARAF, which OMADS imports only when the input has a
+<code class="docutils literal notranslate"><span class="pre">multisource</span></code> block. UARAF is not on PyPI yet; install it from GitHub:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">pip install git+https://github.com/Ahmed-Bayoumy/UARAF.git</span>
+</pre></div>
+</div>
+</section>
+<section id="how-it-works">
+<h2>How it works<a class="headerlink" href="#how-it-works" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Warm-up.</strong> Every source evaluates the same points, starting from the baseline. UARAF
+learns how each pair of sources differs and how much uncertainty that difference
+carries. The warm-up ends once the reference has evaluated <code class="docutils literal notranslate"><span class="pre">n_warmup</span></code> points and every
+source has a learned path to the reference.</p></li>
+<li><p><strong>Selection.</strong> For each later trial point, UARAF picks the cheapest source that is
+adequate at that point, given the cost ratios and the learned agreement with the
+reference.</p></li>
+<li><p><strong>Decision.</strong> The selected source is evaluated, its outputs are corrected toward the
+reference, and UARAF estimates the probability <span class="math notranslate nohighlight">\(u\)</span> that the point is useful.
+In a single-objective run, a useful point lowers the objective or the constraint
+violation of the progressive barrier. With several objectives, it dominates the current
+front, extends it, or fills one of its gaps. When <span class="math notranslate nohighlight">\(u\)</span> is below <code class="docutils literal notranslate"><span class="pre">u_min</span></code> (and no
+safety guard is raised), the point is rejected without a reference run. Otherwise the
+reference evaluates it.</p></li>
+<li><p><strong>Learning.</strong> Each reference evaluation, together with runs of cheaper <em>companion</em>
+sources at the same point, adds paired data, and the models are refitted periodically.</p></li>
+</ol>
+<p>UARAF uses the constraint violation of OMADS, so a predicted violation of an
+extreme-barrier (<code class="docutils literal notranslate"><span class="pre">&quot;EB&quot;</span></code>) constraint counts as infinite.</p>
+</section>
+<section id="example-three-fidelities-of-a-constrained-rosenbrock-problem">
+<h2>Example: three fidelities of a constrained Rosenbrock problem<a class="headerlink" href="#example-three-fidelities-of-a-constrained-rosenbrock-problem" title="Link to this heading">#</a></h2>
+<p>The reference <code class="docutils literal notranslate"><span class="pre">high</span></code> is the Rosenbrock function inside the disk
+<span class="math notranslate nohighlight">\(x_1^2 + x_2^2 \le 2\)</span>, whose solution is <span class="math notranslate nohighlight">\(x^* = (1, 1)\)</span> with <span class="math notranslate nohighlight">\(f^* = 0\)</span>.
+<code class="docutils literal notranslate"><span class="pre">medium</span></code> and <code class="docutils literal notranslate"><span class="pre">low</span></code> add smooth, position-dependent errors to the objective and the
+constraint, and cost 0.2 and 0.05 times a reference run.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-number">Listing 13 </span><span class="caption-text">multisource.py</span><a class="headerlink" href="#id1" title="Link to this code">#</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""Multisource optimization: three fidelities of a constrained Rosenbrock problem.</span>
+
+<span class="sd">Requires the UARAF package (https://github.com/Ahmed-Bayoumy/UARAF).</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">OMADS</span><span class="w"> </span><span class="kn">import</span> <span class="n">mads</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rosen</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+  <span class="k">return</span> <span class="mf">100.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">disk</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+  <span class="k">return</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="mf">2.0</span>      <span class="c1"># feasible inside the disk of radius sqrt(2)</span>
+
+
+<span class="c1"># Module-level sources (picklable, so they also work with "parallel_mode": True).</span>
+<span class="c1"># Each returns [[objectives], [constraints]].</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">high</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>                               <span class="c1"># reference: the "true" analysis</span>
+  <span class="k">return</span> <span class="p">[[</span><span class="n">rosen</span><span class="p">(</span><span class="n">x</span><span class="p">)],</span> <span class="p">[</span><span class="n">disk</span><span class="p">(</span><span class="n">x</span><span class="p">)]]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">medium</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>                             <span class="c1"># biased, cheaper approximation</span>
+  <span class="k">return</span> <span class="p">[[</span><span class="n">rosen</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])],</span>
+          <span class="p">[</span><span class="n">disk</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.02</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]]]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">low</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>                                <span class="c1"># cruder and much cheaper</span>
+  <span class="k">return</span> <span class="p">[[</span><span class="n">rosen</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">0.7</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">0.3</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">],</span>
+          <span class="p">[</span><span class="n">disk</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.05</span><span class="p">]]</span>
+
+
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"evaluator"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"blackbox"</span><span class="p">:</span> <span class="n">high</span><span class="p">},</span>       <span class="c1"># the main evaluator is the reference</span>
+    <span class="s2">"param"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"rosen_ms"</span><span class="p">,</span>
+        <span class="s2">"baseline"</span><span class="p">:</span> <span class="p">[</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span>
+        <span class="s2">"lb"</span><span class="p">:</span> <span class="p">[</span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.0</span><span class="p">],</span>
+        <span class="s2">"ub"</span><span class="p">:</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span>
+        <span class="s2">"var_names"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"x1"</span><span class="p">,</span> <span class="s2">"x2"</span><span class="p">],</span>
+        <span class="s2">"scaling"</span><span class="p">:</span> <span class="p">[</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">],</span>
+        <span class="s2">"constraints_type"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"PB"</span><span class="p">],</span>
+        <span class="s2">"h_max"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span>
+        <span class="s2">"post_dir"</span><span class="p">:</span> <span class="s2">"./post"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"options"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"seed"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"budget"</span><span class="p">:</span> <span class="mi">120</span><span class="p">,</span> <span class="s2">"tol"</span><span class="p">:</span> <span class="mf">1e-9</span><span class="p">,</span> <span class="s2">"psize_init"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="s2">"check_cache"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"store_cache"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"rich_direction"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="s2">"opportunistic"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"display"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"save_results"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+    <span class="s2">"search"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"sampling"</span><span class="p">,</span> <span class="s2">"s_method"</span><span class="p">:</span> <span class="s2">"LH"</span><span class="p">,</span> <span class="s2">"ns"</span><span class="p">:</span> <span class="mi">8</span><span class="p">},</span>
+    <span class="s2">"multisource"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"sources"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"high"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"blackbox"</span><span class="p">:</span> <span class="n">high</span><span class="p">},</span>
+                    <span class="s2">"medium"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"blackbox"</span><span class="p">:</span> <span class="n">medium</span><span class="p">},</span>
+                    <span class="s2">"low"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"blackbox"</span><span class="p">:</span> <span class="n">low</span><span class="p">}},</span>
+        <span class="s2">"conf"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"reference"</span><span class="p">:</span> <span class="s2">"high"</span><span class="p">,</span>
+            <span class="s2">"levels"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"high"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"medium"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"low"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+            <span class="s2">"costs"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"high"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"medium"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">,</span> <span class="s2">"low"</span><span class="p">:</span> <span class="mf">0.05</span><span class="p">},</span>
+            <span class="s2">"n_warmup"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
+            <span class="s2">"budget_mode"</span><span class="p">:</span> <span class="s2">"cost"</span><span class="p">,</span>
+            <span class="s2">"save_dir"</span><span class="p">:</span> <span class="s2">"./post"</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">},</span>
+<span class="p">}</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+  <span class="c1"># Reference only, with the same budget (120 reference evaluations)</span>
+  <span class="n">single</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+  <span class="k">del</span> <span class="n">single</span><span class="p">[</span><span class="s2">"multisource"</span><span class="p">]</span>
+  <span class="n">out1</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="o">=</span> <span class="n">mads</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">single</span><span class="p">)</span>
+  <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"single source : fmin = </span><span class="si">{</span><span class="n">out1</span><span class="p">[</span><span class="s1">'fmin'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">  hmin = </span><span class="si">{</span><span class="n">out1</span><span class="p">[</span><span class="s1">'hmin'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">  "</span>
+        <span class="sa">f</span><span class="s2">"reference runs = </span><span class="si">{</span><span class="n">out1</span><span class="p">[</span><span class="s1">'nbb_evals'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+  <span class="c1"># Multisource, with the budget counted in reference-cost units</span>
+  <span class="n">out</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="o">=</span> <span class="n">mads</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+  <span class="n">ms</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="s2">"multisource"</span><span class="p">]</span>
+  <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"multisource   : fmin = </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'fmin'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">  hmin = </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'hmin'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">  "</span>
+        <span class="sa">f</span><span class="s2">"cost = </span><span class="si">{</span><span class="n">ms</span><span class="p">[</span><span class="s1">'cost_reference_units'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> reference units"</span><span class="p">)</span>
+  <span class="nb">print</span><span class="p">(</span><span class="s2">"evaluations per source:"</span><span class="p">,</span> <span class="n">ms</span><span class="p">[</span><span class="s2">"evaluations"</span><span class="p">])</span>
+  <span class="nb">print</span><span class="p">(</span><span class="s2">"decisions:"</span><span class="p">,</span> <span class="n">ms</span><span class="p">[</span><span class="s2">"decisions"</span><span class="p">])</span>
+  <span class="nb">print</span><span class="p">(</span><span class="s2">"calibration:"</span><span class="p">,</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="k">else</span> <span class="n">v</span>
+                         <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">ms</span><span class="p">[</span><span class="s2">"calibration"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+</pre></div>
+</div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>single source : fmin = 1.595e+00  hmin = 1.0e-15  reference runs = 120
+multisource   : fmin = 5.302e-02  hmin = 1.0e-15  cost = 119.1 reference units
+evaluations per source: {'high': 81, 'medium': 82, 'low': 434}
+decisions: {'warmup': 7, 'reject': 377, 'verify': 74}
+calibration: {'n_outcomes': 74, 'n_useful': 34, 'miss_rate': 0.0, 'coverage_2sigma': 1.0}
+</pre></div>
+</div>
+<p>Both runs spend the same budget of 120 reference-equivalent evaluations. With the
+reference alone, OMADS stops at <span class="math notranslate nohighlight">\(f = 1.6\)</span>. In multisource mode, 434 runs of <code class="docutils literal notranslate"><span class="pre">low</span></code>
+screen the trial points: UARAF rejects 377 of them without a reference run and sends 74 to
+the reference, and the run reaches <span class="math notranslate nohighlight">\(f = 0.053\)</span>. The calibration entry compares
+UARAF’s predictions with the reference values of the verified points: 34 of the 74 were
+useful, and all corrected predictions fell within two standard deviations of the reference
+values (<code class="docutils literal notranslate"><span class="pre">coverage_2sigma</span></code>). <code class="docutils literal notranslate"><span class="pre">miss_rate</span></code> is the fraction of useful verified points that
+had been given a probability below <code class="docutils literal notranslate"><span class="pre">u_min</span></code>. In serial mode the reference only evaluates
+points above <code class="docutils literal notranslate"><span class="pre">u_min</span></code> or flagged by a guard, so this check is partial; the audits of
+parallel mode measure misses among rejected points directly.</p>
+<p>Every decision is written to <code class="docutils literal notranslate"><span class="pre">UARAF_decisions.csv</span></code> in <code class="docutils literal notranslate"><span class="pre">save_dir</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>eval_no,verdict,source,u,guards,useful,x
+2,warmup,high,nan,,,"[-1.5, -1.5]"
+3,warmup,high,nan,,,"[-1.5, -0.5]"
+...
+</pre></div>
+</div>
+</section>
+<section id="budget">
+<h2>Budget<a class="headerlink" href="#budget" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">budget_mode</span></code> sets what <code class="docutils literal notranslate"><span class="pre">options[&quot;budget&quot;]</span></code> counts.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;cost&quot;</span></code> (default)</dt><dd><p>Every evaluation of every source is charged its cost relative to the reference, so a
+budget of 120 means 120 reference-equivalent evaluations. <code class="docutils literal notranslate"><span class="pre">nbb_evals</span></code> and the stopping
+test use this count. Choose it when the cheaper sources are not free.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;reference&quot;</span></code></dt><dd><p>Only reference runs are counted. Choose it when the cheaper sources cost little next to
+the reference, or when the budget is the number of reference runs you can afford.</p>
+</dd>
+</dl>
+</section>
+<section id="parallel-mode">
+<h2>Parallel mode<a class="headerlink" href="#parallel-mode" title="Link to this heading">#</a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">&quot;parallel_mode&quot;:</span> <span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">np</span></code> workers, multisource evaluation runs on an
+asynchronous task pool that takes the cost of each source into account. Each trial point
+becomes a short chain of tasks: the run of the selected source, the UARAF decision, the
+reference run and any companion runs. Free workers take the next task, with reference runs
+first.</p>
+<p>When reference runs are still underway and no trial-point task is waiting, idle workers
+are backfilled:</p>
+<ul class="simple">
+<li><p>first with paired-data runs, a cheaper source at a reference point where it is missing,
+expected to finish before the last reference run (<code class="docutils literal notranslate"><span class="pre">backfill</span></code>);</p></li>
+<li><p>then with reference <em>audits</em> of points rejected in the step, the most promising first
+(<code class="docutils literal notranslate"><span class="pre">audit_backfill</span></code>). An audit is a genuine reference evaluation: it enters the cache and
+the barrier, may improve the incumbent, and measures how often the decision rule discards
+a useful point. An audit may extend the step by at most <code class="docutils literal notranslate"><span class="pre">backfill_slack</span></code> times the
+expected reference runtime.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">out[&quot;multisource&quot;][&quot;parallel_utilization&quot;]</span></code> reports the fraction of worker time spent
+on evaluations. The incumbents used for the decisions are frozen at the start of each step.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>As for any parallel run, the source blackboxes must be <strong>picklable</strong> (module-level
+functions or executables), and the script must be guarded with
+<code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">__name__</span> <span class="pre">==</span> <span class="pre">&quot;__main__&quot;:</span></code>.</p>
+</div>
+</section>
+<section id="tips">
+<h2>Tips<a class="headerlink" href="#tips" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Make the main <code class="docutils literal notranslate"><span class="pre">evaluator</span></code> the same code as the reference source: it evaluates the
+baseline, which becomes the first warm-up point.</p></li>
+<li><p>Give realistic <code class="docutils literal notranslate"><span class="pre">costs</span></code>. They drive both the selection of the source and the budget.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n_warmup</span></code> defaults to <span class="math notranslate nohighlight">\(2(n+1)\)</span> reference points. Increase it if the sources
+disagree strongly, so that UARAF has enough paired data before it starts rejecting
+points.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u_min</span></code> (default 0.05) is the main trade-off. A larger value rejects more points and
+saves more reference runs, at a higher risk of discarding a useful one. Watch
+<code class="docutils literal notranslate"><span class="pre">miss_rate</span></code> in the calibration summary, and audits in parallel mode, to check it.</p></li>
+<li><p>Multisource mode works with <code class="docutils literal notranslate"><span class="pre">mads.main</span></code>, <code class="docutils literal notranslate"><span class="pre">poll.main</span></code> and <code class="docutils literal notranslate"><span class="pre">search.main</span></code>, and with
+single- and multi-objective problems.</p></li>
+</ul>
+<p>All keys of the <code class="docutils literal notranslate"><span class="pre">multisource</span></code> block are listed in the
+<a class="reference internal" href="../user_guide/configuration.html#config-multisource"><span class="std std-ref">configuration reference</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The output above was produced on Windows with the development version of OMADS that
+follows release 2612.1, and with UARAF from its GitHub repository. Multisource mode
+requires a release of OMADS that includes it.</p>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="multiobjective.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Multi-objective optimization</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="blackbox.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Blackbox evaluation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2022-2026, Ahmed H. Bayoumy.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

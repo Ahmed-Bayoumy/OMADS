@@ -12,6 +12,9 @@ from ``docs_src/tutorials/scripts`` together with the output it produces.
    ``hmin``.
 :doc:`multiobjective`
    A Pareto study, the hypervolume indicator and the extraction of the non-dominated set.
+:doc:`multisource`
+   Several codes of different cost and fidelity in one run, with UARAF deciding which
+   trial points deserve a reference evaluation.
 :doc:`blackbox`
    User constants, external executables, failed evaluations, serial and parallel
    evaluation.
@@ -24,6 +27,7 @@ from ``docs_src/tutorials/scripts`` together with the output it produces.
    toy_problems
    constrained
    multiobjective
+   multisource
    blackbox
    postprocessing
 

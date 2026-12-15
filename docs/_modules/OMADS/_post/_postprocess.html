@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OMADS._post._postprocess &#8212; OMADS 2610</title>
+    <title>OMADS._post._postprocess &#8212; OMADS 2612.1</title>
   
   
   
@@ -31,8 +31,8 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/proof.css" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/proof.css?v=8c6b312c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.min.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2ebac5eb" />
   
@@ -42,12 +42,12 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../../_static/documentation_options.js?v=c14009a4"></script>
+    <script src="../../../_static/documentation_options.js?v=71ff3980"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/OMADS/_post/_postprocess';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -55,7 +55,7 @@
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2610" />
+  <meta name="docsearch:version" content="2612.1" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -125,8 +125,8 @@
     
     
     
-    <img src="../../../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2610 - Home"/>
-    <img src="../../../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2610 - Home"/>
+    <img src="../../../_static/OMADS_logo.png" class="logo__image only-light" alt="OMADS 2612.1 - Home"/>
+    <img src="../../../_static/OMADS_logo.png" class="logo__image only-dark pst-js-only" alt="OMADS 2612.1 - Home"/>
   
   
 </a></div>
@@ -462,16 +462,16 @@
 <span class="sd">#  email: ahmed.bayoumy@mail.mcgill.ca                                                #</span>
 <span class="sd">#                                                                                     #</span>
 <span class="sd">#  This program is free software: you can redistribute it and/or modify it under the  #</span>
-<span class="sd">#  terms of the GNU General Public License as published by the Free Software   #</span>
+<span class="sd">#  terms of the GNU General Public License as published by the Free Software          #</span>
 <span class="sd">#  Foundation, either version 3 of the License, or (at your option) any later         #</span>
 <span class="sd">#  version.                                                                           #</span>
 <span class="sd">#                                                                                     #</span>
 <span class="sd">#  This program is distributed in the hope that it will be useful, but WITHOUT ANY    #</span>
 <span class="sd">#  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A    #</span>
-<span class="sd">#  PARTICULAR PURPOSE.  See the GNU General Public License for more details.   #</span>
+<span class="sd">#  PARTICULAR PURPOSE.  See the GNU General Public License for more details.          #</span>
 <span class="sd">#                                                                                     #</span>
-<span class="sd">#  You should have received a copy of the GNU General Public License along     #</span>
-<span class="sd">#  with this program. If not, see &lt;https://www.gnu.org/licenses/&gt;.     #</span>
+<span class="sd">#  You should have received a copy of the GNU General Public License along            #</span>
+<span class="sd">#  with this program. If not, see &lt;https://www.gnu.org/licenses/&gt;.                    #</span>
 <span class="sd">#                                                                                     #</span>
 <span class="sd">#  You can find information on OMADS at                                               #</span>
 <span class="sd">#  https://github.com/Ahmed-Bayoumy/OMADS                                             #</span>
@@ -480,7 +480,7 @@
 <span class="sd">"""</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">field</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
 
@@ -629,27 +629,49 @@
   <span class="n">step_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
   <span class="n">nd_points</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">CandidatePoint</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
   <span class="n">counter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+  <span class="c1"># evaluation number -&gt; (iteration, frame size, step name) of every row</span>
+  <span class="c1"># written to the results file, so the Pareto file can reuse them.</span>
+  <span class="n">rows_info</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
 
-  <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x_incumbent</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">CandidatePoint</span><span class="p">]</span> <span class="o">=</span> <span class="p">[],</span>
+  <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x_incumbent</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">CandidatePoint</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                <span class="n">xmin</span><span class="p">:</span> <span class="n">CandidatePoint</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-               <span class="n">coords</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">CandidatePoint</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[],</span>
-               <span class="n">poll_dirs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">CandidatePoint</span><span class="p">]</span> <span class="o">=</span> <span class="p">[],</span>
-               <span class="nb">iter</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[],</span>
-               <span class="n">bb_eval</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[],</span>
-               <span class="n">psize</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[],</span>
-               <span class="n">step_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[],</span>
-               <span class="n">nd_points</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">CandidatePoint</span><span class="p">]</span> <span class="o">=</span> <span class="p">[],</span>
+               <span class="n">coords</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">CandidatePoint</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+               <span class="n">poll_dirs</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">CandidatePoint</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+               <span class="nb">iter</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+               <span class="n">bb_eval</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+               <span class="n">psize</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+               <span class="n">step_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+               <span class="n">nd_points</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">CandidatePoint</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                <span class="n">counter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">):</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">x_incumbent</span> <span class="o">=</span> <span class="n">x_incumbent</span>
+    <span class="c1"># Fresh lists per instance: shared mutable defaults made every run in a</span>
+    <span class="c1"># process append to (and misalign) the previous runs' lists.</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">x_incumbent</span> <span class="o">=</span> <span class="p">[]</span> <span class="k">if</span> <span class="n">x_incumbent</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">x_incumbent</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">xmin</span> <span class="o">=</span> <span class="n">xmin</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">coords</span> <span class="o">=</span> <span class="n">coords</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">poll_dirs</span> <span class="o">=</span> <span class="n">poll_dirs</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">iter</span> <span class="o">=</span> <span class="nb">iter</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">bb_eval</span> <span class="o">=</span> <span class="n">bb_eval</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">psize</span> <span class="o">=</span> <span class="n">psize</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">step_name</span> <span class="o">=</span> <span class="n">step_name</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">nd_points</span> <span class="o">=</span> <span class="n">nd_points</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">coords</span> <span class="o">=</span> <span class="p">[]</span> <span class="k">if</span> <span class="n">coords</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">coords</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">poll_dirs</span> <span class="o">=</span> <span class="p">[]</span> <span class="k">if</span> <span class="n">poll_dirs</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">poll_dirs</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">iter</span> <span class="o">=</span> <span class="p">[]</span> <span class="k">if</span> <span class="nb">iter</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">iter</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">bb_eval</span> <span class="o">=</span> <span class="p">[]</span> <span class="k">if</span> <span class="n">bb_eval</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">bb_eval</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">psize</span> <span class="o">=</span> <span class="p">[]</span> <span class="k">if</span> <span class="n">psize</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">psize</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">step_name</span> <span class="o">=</span> <span class="p">[]</span> <span class="k">if</span> <span class="n">step_name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">step_name</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">nd_points</span> <span class="o">=</span> <span class="p">[]</span> <span class="k">if</span> <span class="n">nd_points</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">nd_points</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">counter</span> <span class="o">=</span> <span class="n">counter</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">rows_info</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="c1"># Frame center of each batch in `coords` (None for an empty batch).</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">coords_centers</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">CandidatePoint</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">_row_info</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""(iteration, frame size, step name) of the i-th of the n pending rows.</span>
+
+<span class="sd">    The evaluators append one entry per evaluated point to `iter`, `psize`</span>
+<span class="sd">    and `step_name`, so the pending points are the last n entries; after a</span>
+<span class="sd">    flush, `iter` and `psize` keep their last entry (the frame size of the</span>
+<span class="sd">    next step's first row may be unknown otherwise)."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tail</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">default</span><span class="p">):</span>
+      <span class="n">j</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">-</span> <span class="n">n</span> <span class="o">+</span> <span class="n">i</span>
+      <span class="k">return</span> <span class="n">values</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="k">if</span> <span class="n">values</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="k">else</span> <span class="n">default</span>
+    <span class="n">psize</span> <span class="o">=</span> <span class="n">tail</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">psize</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">psize</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">psize</span> <span class="k">else</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">])</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">tail</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">iter</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">iter</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">iter</span> <span class="k">else</span> <span class="mi">0</span><span class="p">),</span> <span class="n">psize</span><span class="p">,</span>
+            <span class="n">tail</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">step_name</span><span class="p">,</span> <span class="s2">"Poll-2n"</span><span class="p">))</span>
 
 <div class="viewcode-block" id="PostMADS.output_results">
 <a class="viewcode-back" href="../../../api/results.html#OMADS._post._postprocess.PostMADS.output_results">[docs]</a>
@@ -658,17 +680,18 @@
     <span class="k">if</span> <span class="n">all_res</span><span class="p">:</span>
       <span class="bp">self</span><span class="o">.</span><span class="n">counter</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">h_max</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">h_max</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">poll_dirs</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">poll_dirs</span><span class="p">):</span>
       <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">evaluated</span><span class="p">:</span>
+        <span class="n">iterno</span><span class="p">,</span> <span class="n">psize</span><span class="p">,</span> <span class="n">step</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_row_info</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rows_info</span><span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">eval_no</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">iterno</span><span class="p">,</span> <span class="n">psize</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
         <span class="n">out</span><span class="o">.</span><span class="n">add_row</span><span class="p">(</span>
-            <span class="n">eval_time</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">eval_time</span><span class="p">,</span> <span class="n">iterno</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">iter</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
-            <span class="n">evalno</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">bb_eval</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
-            <span class="n">poll_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">psize</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+            <span class="n">eval_time</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">eval_time</span><span class="p">,</span> <span class="n">iterno</span><span class="o">=</span><span class="n">iterno</span><span class="p">,</span> <span class="n">evalno</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">eval_no</span><span class="p">,</span>
+            <span class="n">poll_size</span><span class="o">=</span><span class="n">psize</span><span class="p">,</span>
             <span class="n">source</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">m_name</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="n">f</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">f</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
             <span class="n">h</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">h_max</span><span class="p">,</span>
             <span class="n">fobj</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">fobj</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">rho</span><span class="p">,</span> <span class="n">lambdas</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">lambda_multipliers</span><span class="p">,</span>
-            <span class="n">x</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">hmax</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">h_max</span><span class="p">,</span> <span class="n">step_name</span><span class="o">=</span><span class="s2">"Poll-2n"</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">step_name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">step_name</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
+            <span class="n">x</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">hmax</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">h_max</span><span class="p">,</span> <span class="n">step_name</span><span class="o">=</span><span class="n">step</span><span class="p">,</span>
             <span class="n">fnames</span><span class="o">=</span><span class="n">out</span><span class="o">.</span><span class="n">fnames</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">counter</span> <span class="o">+=</span> <span class="mi">1</span>
 
@@ -678,30 +701,32 @@
     <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">step_name</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">step_name</span> <span class="o">=</span> <span class="p">[]</span>
 
-    <span class="bp">self</span><span class="o">.</span><span class="n">bb_eval</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">bb_eval</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">psize</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">psize</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">iter</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">iter</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span></div>
+    <span class="bp">self</span><span class="o">.</span><span class="n">bb_eval</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bb_eval</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">:]</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">psize</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">psize</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">:]</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">iter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">iter</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">:]</span></div>
 
 
 <div class="viewcode-block" id="PostMADS.output_nd_results">
 <a class="viewcode-back" href="../../../api/results.html#OMADS._post._postprocess.PostMADS.output_nd_results">[docs]</a>
   <span class="k">def</span><span class="w"> </span><span class="nf">output_nd_results</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="n">Output</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">""" Create a results file from the saved cache"""</span>
-    <span class="n">counter</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="w">    </span><span class="sd">"""Rewrite the Pareto file with the current non-dominated points</span>
+<span class="sd">    (`nd_points`), each with the iteration, frame size and step it was</span>
+<span class="sd">    evaluated with (see `output_results`)."""</span>
     <span class="n">out</span><span class="o">.</span><span class="n">clear_csv_content</span><span class="p">()</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">h_max</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">h_max</span>
-    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">nd_points</span><span class="p">:</span>
-      <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">evaluated</span> <span class="ow">and</span> <span class="n">counter</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">iter</span><span class="p">):</span>
+    <span class="n">fallback</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">iter</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">iter</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">psize</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">psize</span> <span class="k">else</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">],</span> <span class="s2">"Poll-2n"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nd_points</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">q</span><span class="p">:</span> <span class="n">q</span><span class="o">.</span><span class="n">eval_no</span><span class="p">):</span>
+      <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">evaluated</span><span class="p">:</span>
+        <span class="n">iterno</span><span class="p">,</span> <span class="n">psize</span><span class="p">,</span> <span class="n">step</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows_info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">eval_no</span><span class="p">,</span> <span class="n">fallback</span><span class="p">)</span>
         <span class="n">out</span><span class="o">.</span><span class="n">add_row</span><span class="p">(</span>
-            <span class="n">eval_time</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">eval_time</span><span class="p">,</span> <span class="n">iterno</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">iter</span><span class="p">[</span><span class="n">counter</span><span class="p">],</span>
-            <span class="n">evalno</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">eval_no</span><span class="p">,</span> <span class="n">poll_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">psize</span><span class="p">[</span><span class="n">counter</span><span class="p">],</span>
+            <span class="n">eval_time</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">eval_time</span><span class="p">,</span> <span class="n">iterno</span><span class="o">=</span><span class="n">iterno</span><span class="p">,</span> <span class="n">evalno</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">eval_no</span><span class="p">,</span>
+            <span class="n">poll_size</span><span class="o">=</span><span class="n">psize</span><span class="p">,</span>
             <span class="n">source</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">m_name</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">model</span><span class="p">,</span> <span class="n">f</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">f</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
             <span class="n">h</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">h_max</span><span class="p">,</span>
             <span class="n">fobj</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">fobj</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">rho</span><span class="p">,</span> <span class="n">lambdas</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">lambda_multipliers</span><span class="p">,</span>
-            <span class="n">x</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">hmax</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">h_max</span><span class="p">,</span> <span class="n">step_name</span><span class="o">=</span><span class="s2">"Poll-2n"</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">step_name</span> <span class="ow">or</span> <span class="n">counter</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">step_name</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">step_name</span><span class="p">[</span><span class="n">counter</span><span class="p">],</span>
-            <span class="n">fnames</span><span class="o">=</span><span class="n">out</span><span class="o">.</span><span class="n">fnames</span><span class="p">)</span>
-        <span class="n">counter</span> <span class="o">+=</span> <span class="mi">1</span></div>
+            <span class="n">x</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">hmax</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">h_max</span><span class="p">,</span> <span class="n">step_name</span><span class="o">=</span><span class="n">step</span><span class="p">,</span>
+            <span class="n">fnames</span><span class="o">=</span><span class="n">out</span><span class="o">.</span><span class="n">fnames</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="PostMADS.output_coordinates">
@@ -710,12 +735,19 @@
 <span class="w">    </span><span class="sd">""" Save spinners in a json file """</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">file_path</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">"/</span><span class="si">{</span><span class="n">out</span><span class="o">.</span><span class="n">runfolder</span><span class="si">}</span><span class="s2">/coords.json"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span> <span class="k">as</span> <span class="n">json_file</span><span class="p">:</span>
       <span class="n">dict_out</span> <span class="o">=</span> <span class="p">{}</span>
+      <span class="c1"># Each batch with its own frame center: `x_incumbent` has one entry per</span>
+      <span class="c1"># evaluated point, not per batch, and empty batches made it run out.</span>
+      <span class="n">center</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">x_incumbent</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">x_incumbent</span> <span class="k">else</span> <span class="kc">None</span>
       <span class="k">for</span> <span class="n">ii</span><span class="p">,</span> <span class="n">ob</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">batch_center</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords_centers</span><span class="p">[</span><span class="n">ii</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+                        <span class="k">if</span> <span class="n">ii</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coords_centers</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">batch_center</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+          <span class="n">center</span> <span class="o">=</span> <span class="n">batch_center</span>
         <span class="n">entry</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="n">p</span> <span class="o">=</span> <span class="p">[</span><span class="n">ib</span><span class="o">.</span><span class="n">coordinates</span> <span class="k">for</span> <span class="n">ib</span> <span class="ow">in</span> <span class="n">ob</span><span class="p">]</span>
         <span class="n">entry</span><span class="p">[</span><span class="s1">'iter'</span><span class="p">]</span> <span class="o">=</span> <span class="n">ii</span>
         <span class="n">entry</span><span class="p">[</span><span class="s1">'coord'</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span>
-        <span class="n">entry</span><span class="p">[</span><span class="s1">'x_incumbent'</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">x_incumbent</span><span class="p">[</span><span class="n">ii</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">coordinates</span>
+        <span class="n">entry</span><span class="p">[</span><span class="s1">'x_incumbent'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">center</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">center</span><span class="o">.</span><span class="n">coordinates</span>
         <span class="n">dict_out</span><span class="p">[</span><span class="n">ii</span><span class="p">]</span> <span class="o">=</span> <span class="n">entry</span>
         <span class="k">del</span> <span class="n">entry</span>
       <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">dict_out</span><span class="p">,</span> <span class="n">json_file</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
@@ -792,7 +824,7 @@
         <div class="footer-item">
 
   <p class="sphinx-version">
-    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
     <br/>
   </p>
 </div>

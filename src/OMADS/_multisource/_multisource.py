@@ -489,6 +489,21 @@ class MultiSource(BaseModel):
           parent_indices=parent_indices, out=out, hashtable=hashtable)
 
   # ------------------------------------------------------------------ serial
+  def _run_within_budget(self, sources, cand: CandidatePoint, stats: Any, options: Options):
+    """Serial: evaluate each of `sources` at the candidate while budget is left."""
+    for s in sources:
+      if stats.neval_bb < options.budget:
+        self._run(s, cand, stats)
+
+  def _process_warmup(self, cand: CandidatePoint, stats: Any, options: Options, rec):
+    """Serial warm-up: the reference, then every other source, at the candidate."""
+    ref = self._reference
+    out, _, failed = self._run(ref, cand, stats)
+    if not failed:
+      self._run_within_budget([s for s in self.sources if s != ref], cand, stats, options)
+    self._check_ready()
+    return out, failed, rec
+
   def _process(self, cand: CandidatePoint, stats: Any, options: Options, references):
     """Serial: decide on and evaluate one candidate. Returns (reference
     output, failed, record); the output is None when the candidate was not
@@ -498,13 +513,7 @@ class MultiSource(BaseModel):
     rec: Dict[str, Any] = {"x": x.tolist(), "verdict": "warmup", "source": ref,
                            "u": float("nan"), "guards": "", "eval_no": None}
     if not self._ready:
-      out, _, failed = self._run(ref, cand, stats)
-      if not failed:
-        for s in self.sources:
-          if s != ref and stats.neval_bb < options.budget:
-            self._run(s, cand, stats)
-      self._check_ready()
-      return out, failed, rec
+      return self._process_warmup(cand, stats, options, rec)
     _, sel = self.query_adequate_evaluators(x)
     rec["source"] = sel.source
     dec = None
@@ -523,9 +532,7 @@ class MultiSource(BaseModel):
         return None, False, rec
     out, vals, failed = self._run(ref, cand, stats)
     if not failed:
-      for s in self._companions():
-        if stats.neval_bb < options.budget:
-          self._run(s, cand, stats)
+      self._run_within_budget(self._companions(), cand, stats, options)
       self._outcome(dec, vals, references, rec)
     return out, failed, rec
 
